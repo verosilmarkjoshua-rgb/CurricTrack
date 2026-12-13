@@ -1,3 +1,4 @@
+
 import csv, io, json, os
 from functools import wraps
 from datetime import datetime
@@ -24,13 +25,14 @@ def create_app(test_config=None):
     # Initialize database tables.
     init_app(app)
 
-    # Create missing demo accounts only when explicitly enabled.
-    # Existing accounts and academic records are not overwritten.
-    if os.getenv("ENABLE_DEMO_ACCOUNTS", "0") == "1":
-        from scripts.seed_accounts import seed_demo_accounts
+    # Initialize demo data only when explicitly enabled.
+    # The initializer must check whether the curriculum is empty.
+    # It must never delete or overwrite existing academic records.
+    if os.getenv("ENABLE_DEMO_DATA", "0") == "1":
+        from scripts.seed_render_data import seed_demo_data_if_empty
 
         with app.app_context():
-            seed_demo_accounts()
+            seed_demo_data_if_empty()
 
     @app.get('/health')
     def health_check():
@@ -785,7 +787,8 @@ def create_app(test_config=None):
     return app
 
 
+
 app = create_app()
 
-if __name__ == '__main__':
-    app.run(debug=os.getenv('FLASK_DEBUG', '1') == '1')
+if __name__ == "__main__":
+    app.run(debug=os.getenv("FLASK_DEBUG", "1") == "1")
