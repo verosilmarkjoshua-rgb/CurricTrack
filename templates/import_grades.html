@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Import grades{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">GRADE HISTORY INGESTION</p><h1>Import student grade records</h1><p>Upload the official grade history exported by your school. Do not type grades into this page one by one.</p></div>
+<div class="content-grid">
+  <form class="panel" method="post" enctype="multipart/form-data">
+    <h2>Upload grade history CSV</h2>
+    <label>Grade history file<input type="file" name="file" accept=".csv,text/csv" required></label>
+    <p class="muted">Maximum upload: 2 MB. Use UTF-8 CSV format.</p>
+    <button class="btn">Upload and process</button>
+  </form>
+  <section class="panel">
+    <h2>What file should I import?</h2>
+    <p>Import a CSV containing the student's official previous or final subject grades. Each row represents one student's result in one subject for one academic term.</p>
+    <a class="btn btn-ghost" href="{{ url_for('static',filename='grade_import_template.csv') }}">Download blank CSV template</a>
+  </section>
+</div>
+<section class="panel">
+  <h2>Required columns and example</h2>
+  <div class="table-wrap"><table><thead><tr><th>Column</th><th>What to enter</th><th>Example</th></tr></thead><tbody>
+    <tr><td><code>student_id</code></td><td>Student's existing ID in CurricTrack</td><td>26-LN-0005</td></tr>
+    <tr><td><code>subject_code</code></td><td>Subject code from the curriculum</td><td>LN01_CC301</td></tr>
+    <tr><td><code>status</code></td><td>Final result or enrollment state</td><td>failed</td></tr>
+    <tr><td><code>grade</code></td><td>Numeric grade; blank only for ongoing/enrolled/not_taken</td><td>5.00</td></tr>
+    <tr><td><code>term</code></td><td>Academic term label</td><td>SY2025-2026-Y2-S1</td></tr>
+  </tbody></table></div>
+  <p class="muted">Use one row per student + subject + term. A later retake must use a new term label so the original failed attempt remains in the history.</p>
+  <h3>Example CSV rows</h3>
+  <pre><code>student_id,subject_code,status,grade,term
+26-LN-0005,LN01_CC301,failed,5.00,SY2025-2026-Y2-S1
+26-LN-0005,LN01_CC302,failed,5.00,SY2025-2026-Y2-S1
+26-LN-0005,LN01_CC303,completed,2.25,SY2025-2026-Y2-S1
+26-LN-0006,LN01_CC501,failed,5.00,SY2025-2026-Y3-S1
+26-LN-0006,LN01_CC503,failed,5.00,SY2025-2026-Y3-S1</code></pre>
+  <p class="muted">Grade rule: 1.00–3.00 = passing (status completed); above 3.00–5.00 = failing (status failed). Ongoing subjects have no final grade yet.</p>
+</section>
+{% if rejections %}<section class="panel"><h2>Rejected rows</h2>{% for row in rejections %}<div class="subject-row"><span>Line {{ row.line }}</span><small>{{ row.reason }}</small></div>{% endfor %}</section>{% endif %}
+{% endblock %}

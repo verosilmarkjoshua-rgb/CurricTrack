@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Student academic record · {{ student.student_id }}{% endblock %}
+{% block content %}
+<div class="print-actions">
+  <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
+  <p class="muted pdf-help">Your browser will open its save dialog. Choose <b>Save as PDF</b> as the destination, then save the student record.</p>
+  <a class="btn btn-ghost" href="{{ url_for('student_detail',student_id=student.student_id) }}">Back to student</a>
+</div>
+<article class="print-sheet">
+  <div class="print-header">
+    <div>
+      <p class="eyebrow">CURRICTACK · ACADEMIC ADVISING</p>
+      <h1>Student Academic Record</h1>
+      <p>Curriculum Checklist and Prerequisite Advisor</p>
+    </div>
+    <div><b>Record #{{ sheet_id }}</b><p>Prepared: {{ now.strftime('%B %d, %Y') }}</p></div>
+  </div>
+
+  <h2>Student information</h2>
+  <div class="print-meta">
+    <p><b>Student name:</b> {{ student.full_name }}</p>
+    <p><b>Student ID:</b> {{ student.student_id }}</p>
+    <p><b>Program:</b> {{ student.program }}</p>
+    <p><b>Year level:</b> {{ student.year_level }}</p>
+  </div>
+
+  <h2>Academic progress summary</h2>
+  <table><thead><tr><th>Completed subjects</th><th>Currently enrolled</th><th>Eligible subjects</th><th>Remaining subjects</th></tr></thead>
+    <tbody><tr><td>{{ result.completed|length }}</td><td>{{ result.current_subjects|length }}</td><td>{{ result.eligible|length }}</td><td>{{ result.remaining|length }}</td></tr></tbody>
+  </table>
+
+  <h2>Imported grade history</h2>
+  <table><thead><tr><th>Subject code</th><th>Status</th><th>Final grade</th><th>Term</th></tr></thead><tbody>
+    {% for r in history %}
+    <tr><td>{{ r.subject_code }}</td><td>{{ r.status|title }}</td><td>{{ r.grade if r.grade is not none and r.grade != '' else '—' }}</td><td>{{ r.term or '—' }}</td></tr>
+    {% else %}<tr><td colspan="4">No imported grade records found.</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>Completed subjects</h2>
+  <table><thead><tr><th>Code</th><th>Subject</th><th>Year</th><th>Semester</th><th>Units</th></tr></thead><tbody>
+    {% for s in result.completed_subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.year_level }}</td><td>{{ s.semester }}</td><td>{{ s.units }}</td></tr>
+    {% else %}<tr><td colspan="5">No completed subjects yet.</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>Currently enrolled subjects</h2>
+  <table><thead><tr><th>Code</th><th>Subject</th><th>Units</th></tr></thead><tbody>
+    {% for s in result.current_subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.units }}</td></tr>
+    {% else %}<tr><td colspan="3">No current subjects.</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>Eligible subjects to take next · {{ result.next_term.label }}</h2>
+  {% for group in result.eligible_by_term %}
+    <h3>{{ group.label }} · {{ group.total_units|round(1) }} units</h3>
+    <table><thead><tr><th>Code</th><th>Subject</th><th>Units</th><th>Prerequisites</th></tr></thead><tbody>
+      {% for s in group.subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.units }}</td><td>{{ s.prerequisites|join(', ') if s.prerequisites else 'None' }}</td></tr>{% endfor %}
+    </tbody></table>
+  {% else %}<p>No eligible subjects currently identified.</p>{% endfor %}
+
+  {% if result.retake_subjects %}
+  <h2>Subjects requiring a retake</h2>
+  <table><thead><tr><th>Code</th><th>Subject</th><th>Year</th><th>Semester</th><th>Action</th></tr></thead><tbody>
+    {% for s in result.retake_subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.year_level }}</td><td>{{ s.semester }}</td><td>Retake and pass</td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
+
+  {% if result.blocked_subjects %}
+  <h2>Blocked by prerequisite</h2>
+  <table><thead><tr><th>Subject code</th><th>Subject</th><th>Missing prerequisite(s)</th><th>Status</th></tr></thead><tbody>
+    {% for s in result.blocked_subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.missing_prerequisites|join(', ') }}</td><td>Blocked by prerequisite</td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
+
+  <h2>Remaining curriculum checklist</h2>
+  <table><thead><tr><th>Code</th><th>Subject</th><th>Year</th><th>Semester</th><th>Units</th></tr></thead><tbody>
+    {% for s in result.remaining_subjects %}<tr><td>{{ s.subject_code }}</td><td>{{ s.title }}</td><td>{{ s.year_level }}</td><td>{{ s.semester }}</td><td>{{ s.units }}</td></tr>
+    {% else %}<tr><td colspan="5">All curriculum subjects have been completed.</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>Unit-load check</h2>
+  <p>Current enrolled units: <b>{{ load.units|round(1) }}</b> / {{ load.max_units }}. {% if load.within_limit %}Within the configured limit.{% else %}Above the configured limit; review with the program chair.{% endif %}</p>
+
+  <div class="signatures"><span>Student signature</span><span>Academic adviser signature</span><span>Program chair (if required)</span></div>
+  <p class="print-note">This report is generated from imported academic records and the current curriculum setup. It is an advising aid; final enrollment approval remains subject to institutional policies and official records.</p>
+</article>
+{% endblock %}

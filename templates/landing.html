@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}CurricTrack · Curriculum Checklist and Prerequisite Advisor{% endblock %}
+{% block content %}
+<section class="reference-hero" id="home">
+  <div class="reference-copy">
+    <span class="reference-kicker">Academic Advising System</span>
+    <h1>Track your progress.<br><em>Plan your next step.</em></h1>
+    <p>CurricTrack helps students, academic advisers, and program chairs manage curriculum requirements, check prerequisites, and plan the next term with confidence.</p>
+    <div class="reference-actions">
+      <a class="reference-primary" href="{{ url_for('login') }}"><span aria-hidden="true">♟</span> Sign In</a>
+      <a class="reference-secondary" href="{{ url_for('register') }}"><span aria-hidden="true">⌑</span> Student Registration</a>
+    </div>
+  </div>
+  <aside class="academic-preview" aria-label="Illustrative academic progress preview">
+    <div class="preview-heading"><span class="preview-bars" aria-hidden="true">▮▮▮</span><h2>Academic Progress</h2><span class="sample-pill">Sample View</span></div>
+    <div class="preview-content">
+      <div class="progress-ring"><div><strong>72%</strong><span>Completed</span></div></div>
+      <div class="preview-metrics">
+        <div><span class="metric-icon">☑</span><span>Completed Subjects</span><b>39</b></div>
+        <div><span class="metric-icon">▤</span><span>Remaining Subjects</span><b>16</b></div>
+        <div><span class="metric-icon">▱</span><span>Total Units</span><b>165</b></div>
+      </div>
+    </div>
+    <p class="preview-disclaimer">Illustrative sample figures — actual student records appear after sign in.</p>
+  </aside>
+</section>
+<section class="reference-features" id="features" aria-label="CurricTrack features">
+  <article><span class="reference-feature-icon">▣</span><div><h3>Curriculum Checklist</h3><p>View your curriculum, completed subjects, and remaining requirements.</p></div><span class="feature-arrow">›</span></article>
+  <article><span class="reference-feature-icon">▱</span><div><h3>Prerequisite Advisor</h3><p>Check subject prerequisites and see which courses you may take next term.</p></div><span class="feature-arrow">›</span></article>
+  <article><span class="reference-feature-icon">▥</span><div><h3>Academic Progress</h3><p>Monitor your completion, unit load, and overall program progress.</p></div><span class="feature-arrow">›</span></article>
+</section>
+<section class="reference-about" id="about"><h2>Academic planning, made clearer.</h2><p>CurricTrack brings curriculum progress, prerequisite checking, and advising information together to support informed academic decisions.</p></section>
+{% endblock %}

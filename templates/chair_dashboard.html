@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Program chair dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PROGRAM CHAIR WORKSPACE</p><h1>Curriculum management overview</h1><p>Maintain the four-semester curriculum, subject categories, prerequisite chains, and review academic data quality.</p><div class="actions"><a class="btn" href="{{ url_for('subject_new') }}">＋ Add curriculum subject</a><a class="btn btn-ghost" href="{{ url_for('curriculum') }}">View full curriculum</a></div></div>
+<section class="stats-grid">
+  <article class="stat-card"><span>Total subjects</span><strong>{{ counts.subjects }}</strong><small>Across four semesters</small></article>
+  <article class="stat-card"><span>IT subjects</span><strong>{{ counts.it_subjects }}</strong><small>Core program subjects</small></article>
+  <article class="stat-card"><span>General Education</span><strong>{{ counts.gened_subjects }}</strong><small>Supporting subjects</small></article>
+  <article class="stat-card"><span>Students</span><strong>{{ counts.students }}</strong><small>Enrolled student records</small></article>
+</section>
+<section class="quick-actions">
+  <a class="action-card" href="{{ url_for('subject_new') }}"><span>＋</span><b>Add a subject</b><small>Set its category, units, year and semester</small></a>
+  <a class="action-card" href="{{ url_for('curriculum') }}"><span>▦</span><b>Review curriculum</b><small>Inspect subjects and prerequisite relationships</small></a>
+  <a class="action-card" href="{{ url_for('students') }}"><span>⌕</span><b>Review student records</b><small>Check academic progress and advising outcomes</small></a>
+  <a class="action-card" href="{{ url_for('pipeline_page') }}"><span>⌁</span><b>Data pipeline</b><small>Review import processing and validation stages</small></a>
+</section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">CURRICULUM STRUCTURE</p><h2>Subjects by year and semester</h2></div><span class="muted">{{ counts.subjects }} subjects</span></div>
+{% for term in curriculum_terms %}<div class="term-block"><div class="panel-heading"><h3>{{ term.label }}</h3><span class="muted">{{ term.subjects|length }} subjects · {{ term.units|int }} units</span></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Category</th><th>Units</th><th>Prerequisite</th></tr></thead><tbody>
+{% for subject in term.subjects %}<tr><td><b>{{ subject.subject_code }}</b></td><td>{{ subject.title }}</td><td>{{ subject.description or 'Uncategorized' }}</td><td>{{ subject.units|int }}</td><td>{% if subject.prerequisites %}{{ subject.prerequisites|join(', ') }}{% else %}<span class="muted">None</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div>{% else %}<p class="empty">No curriculum subjects have been added.</p>{% endfor %}</section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACADEMIC DATA</p><h2>Latest grade records</h2></div></div><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Subject</th><th>Status</th><th>Grade</th><th>Term</th></tr></thead><tbody>{% for r in recent %}<tr><td>{{ r.student_id }}</td><td>{{ r.subject_code }}</td><td>{{ r.status|title }}</td><td>{{ r.grade if r.grade is not none else '—' }}</td><td>{{ r.term or '—' }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No grade records imported yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
