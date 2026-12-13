@@ -7,3 +7,5 @@ instance/*.db
 .pytest_cache/
 .coverage
 .DS_Store
+
+data/raw/grade_history.csv
