@@ -2,8 +2,8 @@
 {% block title %}Student academic record · {{ student.student_id }}{% endblock %}
 {% block content %}
 <div class="print-actions">
-  <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
-  <p class="muted pdf-help">Your browser will open its save dialog. Choose <b>Save as PDF</b> as the destination, then save the student record.</p>
+  <a class="btn" href="{{ url_for('download_advising_pdf',student_id=student.student_id) }}">Save as PDF</a>
+  <p class="muted pdf-help">The academic record PDF will download automatically.</p>
   <a class="btn btn-ghost" href="{{ url_for('student_detail',student_id=student.student_id) }}">Back to student</a>
 </div>
 <article class="print-sheet">
