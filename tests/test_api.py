@@ -1,4 +1,5 @@
 import tempfile, unittest
+from unittest.mock import patch
 from werkzeug.security import generate_password_hash
 from app import create_app
 
@@ -30,9 +31,115 @@ class TestApiEndpoints(unittest.TestCase):
   self.login('student'); self.assertEqual(self.client.get('/api/students/S1/advising').status_code,200)
  def test_student_cannot_read_other_advising(self):
   self.login('student'); self.assertEqual(self.client.get('/api/students/S2/advising').status_code,403)
+ def test_students_support_search_and_filters(self):
+  with self.app.app_context():
+   from models.database import get_db
+   db=get_db()
+   db.executemany(
+    'INSERT INTO students(student_id,full_name,program,year_level) VALUES(?,?,?,?)',
+    [
+     ('26-LN-0001','Alexandra Cruz','BS Computer Engineering',3),
+     ('26-LN-0002','Alexis Tan','BS Information Technology',3),
+     ('26-LN-0003','Jordan Lee','BS Computer Engineering',2),
+    ],
+   )
+   db.commit()
+  self.login('adviser')
+
+  response=self.client.get('/students?search=26-ln-0001')
+  self.assertEqual(response.status_code,200)
+  self.assertIn(b'26-LN-0001',response.data)
+  self.assertNotIn(b'26-LN-0002',response.data)
+  self.assertIn(b'1 matching student',response.data)
+
+  response=self.client.get('/students?search=aLeX')
+  self.assertIn(b'26-LN-0001',response.data)
+  self.assertIn(b'26-LN-0002',response.data)
+  self.assertIn(b'2 matching students',response.data)
+
+  response=self.client.get('/students?program=BS%20Computer%20Engineering')
+  self.assertIn(b'26-LN-0001',response.data)
+  self.assertIn(b'26-LN-0003',response.data)
+  self.assertNotIn(b'26-LN-0002',response.data)
+  self.assertIn(b'BS Information Technology',response.data)
+
+  response=self.client.get('/students?year_level=3')
+  self.assertIn(b'26-LN-0001',response.data)
+  self.assertIn(b'26-LN-0002',response.data)
+  self.assertNotIn(b'26-LN-0003',response.data)
+
+  response=self.client.get(
+   '/students?search=alex&program=BS%20Computer%20Engineering&year_level=3'
+  )
+  self.assertIn(b'26-LN-0001',response.data)
+  self.assertNotIn(b'26-LN-0002',response.data)
+  self.assertNotIn(b'26-LN-0003',response.data)
+  self.assertIn(b'1 matching student',response.data)
+
+  response=self.client.get('/students')
+  for student_id in (b'S1',b'26-LN-0001',b'26-LN-0002',b'26-LN-0003'):
+   self.assertIn(student_id,response.data)
+  self.assertIn(b'4 matching students',response.data)
+
+  response=self.client.get('/students?search=not-a-real-student')
+  self.assertIn(b'0 matching students',response.data)
+  self.assertIn(b'No students match these search and filter options.',response.data)
  def test_adviser_print_includes_imported_grade_history(self):
   self.login('adviser'); response=self.client.get('/advising/S1/print')
   self.assertEqual(response.status_code,200); self.assertIn(b'Imported grade history',response.data)
   self.assertIn(b'Programming',response.data) if b'Programming' in response.data else self.assertIn(b'Intro',response.data)
+ def test_save_as_pdf_actions_download_without_print_preview(self):
+  self.login('adviser')
+  for path in ('/students','/students/S1','/advising/S1/print'):
+   response=self.client.get(path)
+   self.assertEqual(response.status_code,200)
+   self.assertIn(b'href="/advising/S1/pdf"',response.data)
+   self.assertNotIn(b'window.print()',response.data)
+ def test_adviser_can_download_academic_record_pdf(self):
+  self.login('adviser'); response=self.client.get('/advising/S1/pdf')
+  self.assertEqual(response.status_code,200)
+  self.assertEqual(response.mimetype,'application/pdf')
+  self.assertIn('attachment; filename=Student_Academic_Record_S1.pdf',response.headers['Content-Disposition'])
+  self.assertTrue(response.data.startswith(b'%PDF-'))
+  with self.app.app_context():
+   from models.database import get_db
+   db=get_db()
+   self.assertEqual(db.execute('SELECT COUNT(*) FROM advising_sheets').fetchone()[0],0)
+   self.assertEqual(db.execute('SELECT COUNT(*) FROM enrollments WHERE student_id=?',('S1',)).fetchone()[0],1)
+ def test_student_cannot_download_academic_record_pdf(self):
+  self.login('student'); response=self.client.get('/advising/S1/pdf')
+  self.assertEqual(response.status_code,403)
+ def test_calendar_formats_holiday_dates_only_for_display(self):
+  self.login('adviser')
+  holidays=[
+   {'date':'2026-01-01','name':'New Year'},
+   {'date':'2026-02-17','name':'Lunar New Year'},
+   {'date':'2026-04-02','name':'Maundy Thursday'},
+   {'date':'not-a-date','name':'Invalid date'},
+   {'name':'Missing date'},
+  ]
+  with patch('app.get_ph_holidays',return_value=holidays):
+   response=self.client.get('/calendar?year=2026')
+  self.assertEqual(response.status_code,200)
+  for formatted in (b'January 1, 2026',b'February 17, 2026',b'April 2, 2026'):
+   self.assertIn(formatted,response.data)
+  self.assertIn(b'not-a-date',response.data)
+  self.assertIn('\u2014'.encode(),response.data)
+  self.assertEqual(holidays[0]['date'],'2026-01-01')
+ def test_navigation_order_is_specific_to_adviser_role(self):
+  expected_orders={
+   'adviser':['Dashboard','Curriculum','Students','Grade Import','Term Calendar','Pipeline','Architecture','UI Review'],
+   'chair':['Dashboard','Curriculum','Students','Pipeline','Term Calendar','Architecture','UI Review'],
+   'student':['Dashboard','Curriculum','Term Calendar','Architecture','UI Review'],
+  }
+  for username,expected in expected_orders.items():
+   self.login(username); response=self.client.get('/architecture')
+   self.assertEqual(response.status_code,200)
+   start=response.data.index(b'<nav aria-label="Main navigation">')
+   end=response.data.index(b'</nav>',start)
+   nav=response.data[start:end]
+   positions=[nav.index(f'>{label}</a>'.encode()) for label in expected]
+   self.assertEqual(positions,sorted(positions),username)
+   self.assertEqual(nav.count(b'<a '),len(expected),username)
 
 if __name__=='__main__': unittest.main()

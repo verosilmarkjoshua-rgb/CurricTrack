@@ -1,14 +1,16 @@
 import csv, io, json, os
 from functools import wraps
 from datetime import datetime
-from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, abort, make_response
+from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, abort, make_response, send_file
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 load_dotenv()
 from config import Config
 from models.database import init_app, get_db
 from models.domain import is_passing_grade
 from services.advising import AdvisingService
+from services.advising_pdf import build_advising_pdf
 from services.holidays import get_ph_holidays, HolidayServiceError
 
 
@@ -25,6 +27,16 @@ def create_app(test_config=None):
     @app.context_processor
     def inject_user():
         return {"current_user": current_user(), "current_year": datetime.now().year}
+
+    @app.template_filter("human_date")
+    def human_date(value):
+        if value is None or not str(value).strip():
+            return "—"
+        try:
+            parsed = datetime.strptime(str(value), "%Y-%m-%d")
+        except ValueError:
+            return str(value)
+        return f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}"
 
     def current_user():
         if not session.get("user_id"): return None
@@ -134,8 +146,43 @@ def create_app(test_config=None):
     @app.get('/students')
     @roles_required('adviser','chair')
     def students():
-        rows=get_db().execute("SELECT * FROM students ORDER BY full_name").fetchall()
-        return render_template('students.html', students=rows)
+        db=get_db()
+        search=request.args.get('search','').strip()
+        selected_program=request.args.get('program','')
+        selected_year=request.args.get('year_level','')
+        programs=[row['program'] for row in db.execute(
+            "SELECT DISTINCT program FROM students WHERE TRIM(program)<>'' ORDER BY program COLLATE NOCASE"
+        ).fetchall()]
+        if selected_program not in programs:
+            selected_program=''
+        if selected_year not in {'1','2','3','4'}:
+            selected_year=''
+
+        conditions=[]
+        params=[]
+        if selected_program:
+            conditions.append('program=?')
+            params.append(selected_program)
+        if selected_year:
+            conditions.append('year_level=?')
+            params.append(int(selected_year))
+        query='SELECT student_id,full_name,program,year_level FROM students'
+        if conditions:
+            query+=' WHERE '+' AND '.join(conditions)
+        rows=db.execute(query+' ORDER BY full_name',params).fetchall()
+        if search:
+            search_key=search.casefold()
+            rows=[row for row in rows
+                  if search_key in row['student_id'].casefold()
+                  or search_key in row['full_name'].casefold()]
+        return render_template(
+            'students.html',
+            students=rows,
+            search=search,
+            programs=programs,
+            selected_program=selected_program,
+            selected_year=selected_year,
+        )
 
     @app.get('/students/<student_id>')
     @roles_required('adviser','chair')
@@ -247,6 +294,24 @@ def create_app(test_config=None):
         sheet_id,payload=service.save_advising_sheet(student_id,current_user()['id'])
         history=service.get_enrollments(student_id)
         return render_template('advising_print.html',student=student,result=result,load=load,history=history,sheet_id=sheet_id,now=datetime.now())
+
+    @app.get('/advising/<student_id>/pdf')
+    @roles_required('adviser','chair')
+    def download_advising_pdf(student_id):
+        student=get_db().execute('SELECT * FROM students WHERE student_id=?',(student_id,)).fetchone()
+        if not student: abort(404)
+        service=AdvisingService()
+        result=service.evaluate(student_id)
+        load=service.unit_load(student_id)
+        history=service.get_enrollments(student_id)
+        pdf=build_advising_pdf(student,result,load,history,datetime.now())
+        student_id_filename=secure_filename(student['student_id']) or 'student'
+        return send_file(
+            pdf,
+            mimetype='application/pdf',
+            as_attachment=True,
+            download_name=f'Student_Academic_Record_{student_id_filename}.pdf',
+        )
 
     @app.get('/pipeline')
     @roles_required('adviser','chair')
