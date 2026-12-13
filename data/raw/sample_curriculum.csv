@@ -1,0 +1,41 @@
+subject_code,title,category,units,year_level,semester,prerequisites
+LN01_CC101,Introduction to Computing,IT,3,1,1,
+LN01_CC102,Computer Programming 1,IT,3,1,1,
+LN01_CC103,Computer Fundamentals,IT,3,1,1,
+LN01_CC104,Purposive Communication,General Education,3,1,1,
+LN01_CC105,Mathematics in the Modern World,General Education,3,1,1,
+LN01_CC201,Computer Programming 2,IT,3,1,2,LN01_CC102
+LN01_CC202,Data Structures,IT,3,1,2,LN01_CC102
+LN01_CC203,Object-Oriented Programming,IT,3,1,2,LN01_CC103
+LN01_CC204,"Science, Technology and Society",General Education,3,1,2,
+LN01_CC205,Ethics,General Education,3,1,2,
+LN01_CC301,Database Management Systems 1,IT,3,2,1,LN01_CC201
+LN01_CC302,Web Development 1,IT,3,2,1,LN01_CC201
+LN01_CC303,Computer Organization,IT,3,2,1,LN01_CC203
+LN01_CC304,Understanding the Self,General Education,3,2,1,
+LN01_CC305,Readings in Philippine History,General Education,3,2,1,
+LN01_CC401,Database Management Systems 2,IT,3,2,2,LN01_CC301
+LN01_CC402,Web Development 2,IT,3,2,2,LN01_CC302
+LN01_CC403,Systems Analysis and Design,IT,3,2,2,LN01_CC301
+LN01_CC404,The Contemporary World,General Education,3,2,2,
+LN01_CC405,Art Appreciation,General Education,3,2,2,
+LN01_CC501,Advanced Database Systems,IT,3,3,1,LN01_CC401
+LN01_CC502,Mobile Application Development,IT,3,3,1,LN01_CC402
+LN01_CC503,Software Engineering,IT,3,3,1,LN01_CC403
+LN01_CC504,Technology and Society,General Education,3,3,1,
+LN01_CC505,Entrepreneurship,General Education,3,3,1,
+LN01_CC601,Cloud Computing Fundamentals,IT,3,3,2,LN01_CC501
+LN01_CC602,Network Administration,IT,3,3,2,LN01_CC503
+LN01_CC603,Information Assurance and Security,IT,3,3,2,LN01_CC503
+LN01_CC604,Environmental Science,General Education,3,3,2,
+LN01_CC605,Life and Works of Rizal,General Education,3,3,2,
+LN01_CC701,Capstone Project 1,IT,3,4,1,LN01_CC503
+LN01_CC702,IT Project Management,IT,3,4,1,LN01_CC503
+LN01_CC703,Systems Integration,IT,3,4,1,LN01_CC601
+LN01_CC704,Professional Ethics,General Education,3,4,1,
+LN01_CC705,Technical Writing,General Education,3,4,1,
+LN01_CC801,Capstone Project 2,IT,3,4,2,LN01_CC701
+LN01_CC802,IT Practicum,IT,3,4,2,LN01_CC702
+LN01_CC803,Emerging Technologies,IT,3,4,2,LN01_CC703
+LN01_CC804,Contemporary World Issues,General Education,3,4,2,
+LN01_CC805,Career Development,General Education,3,4,2,
