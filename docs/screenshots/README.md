@@ -1,0 +1,1 @@
+Add genuine screenshots captured from your running system here (desktop and mobile). Include student dashboard, adviser dashboard, grade import, pipeline page, REST API response, printable advising sheet, architecture page, and the required before/after UI comparison. No screenshots are fabricated in this starter package.

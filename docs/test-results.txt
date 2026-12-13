@@ -1,0 +1,5 @@
+Test results are not pre-filled. Run the required command in the project's Python 3.11+ virtual environment:
+
+python -m unittest discover -s tests -v 2> docs/test-results.txt
+
+Capture the real terminal output and screenshot before submission. Do not submit a fabricated passing test report.
