@@ -1,0 +1,12 @@
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+class Config:
+    SECRET_KEY = os.getenv("SECRET_KEY", "development-only-change-me")
+    DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "instance" / "curriculum_advisor.db"))
+    MAX_CONTENT_LENGTH = 2 * 1024 * 1024
+    # Demo curriculum: five 3-unit subjects per term. Confirm the real institutional limit.
+    MAX_UNITS_PER_TERM = int(os.getenv("MAX_UNITS_PER_TERM", "15"))
+    TERM_CALENDAR_COUNTRY = os.getenv("TERM_CALENDAR_COUNTRY", "PH")

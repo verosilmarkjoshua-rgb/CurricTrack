@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: curriculum-checklist-advisor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/curriculum_advisor.db
+      - key: TERM_CALENDAR_COUNTRY
+        value: PH
+    disk:
+      name: curriculum-data
+      mountPath: /var/data
+      sizeGB: 1

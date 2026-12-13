@@ -1,0 +1,256 @@
+# Curriculum Checklist and Prerequisite Advisor
+
+A Python Flask application that imports student grade history, identifies completed and remaining curriculum subjects, recommends subjects whose prerequisites are satisfied, checks unit load and generates a printable advising sheet.
+
+**Live URL:** Not deployed yet. Deploy using the included `render.yaml` after pushing this repository to your GitHub account.
+
+## 1. Project title, description, live URL and badges
+
+- Project: Curriculum Checklist and Prerequisite Advisor
+- Course: ELEC4 Python
+- Live URL: pending owner deployment
+- Repository: add your group's GitHub URL here
+
+## 2. Problem statement, objectives and intended users
+
+Irregular students may attempt to enroll in subjects without meeting prerequisites. Advisers currently check curriculum records and grade histories manually. This system centralizes curriculum data and imported grade history to support consistent advising.
+
+Objectives: maintain subject and prerequisite records; import previous grades; identify completed and remaining subjects; recommend eligible subjects; check current unit load; and generate a printable advising sheet.
+
+Users: Students (view own progress), academic advisers (review students and import grades), and program chair (manage curriculum and oversee records).
+
+## 3. Features
+
+- Role-based login and dashboards for students, advisers and program chair.
+- Student registration; new public registrations are student-role accounts only.
+- Curriculum subject catalog with prerequisites; program chairs can add, edit and delete subjects subject to academic-record and prerequisite constraints.
+- CSV grade-history import; advisers do not manually key in grades.
+- Passing-grade rule: grades `> 0` and `<= 3.00` pass; blank/invalid grades do not pass.
+- Completed/remaining subject checklist and prerequisite-aware recommendations restricted to the next curriculum term after the latest recorded term (or the student’s starting semester when no history exists).
+- Unit-load check (demo default maximum: 24 units; confirm the institution's actual policy).
+- Printable advising sheet with imported grade history, completed/current/remaining subjects, next-term recommendations and unit-load check.
+- Pipeline run log, REST API, Philippine public holiday API integration.
+- Architecture and UI review pages.
+
+Screenshots: add genuine desktop and mobile screenshots under `docs/screenshots/` before submission. The Compare page is a scaffold for your required before/after evidence; the project does not fabricate screenshots.
+
+## 4. Tech stack and installed Python modules
+
+- Python 3.11+
+- Flask 3.1.2, Werkzeug 3.1.3, requests 2.32.5, python-dotenv 1.2.1, gunicorn 23.0.0
+- SQLite database
+- HTML, CSS, vanilla JavaScript
+- Tests: Python `unittest`
+- Hosting target: Render (deployment not performed automatically)
+
+Run `pip list` and `pip freeze` in your activated virtual environment to record the actual installed versions used by your team. `requirements.txt` is the install manifest.
+
+## 5. System architecture
+
+See [`docs/architecture.html`](docs/architecture.html) and the deployed `/architecture` page. Layers: users → hosting → frontend → Flask backend/services → SQLite → Nager.Date API.
+
+## 6. Pipeline
+
+```mermaid
+flowchart LR
+ A[Acquire: uploaded CSV] --> B[Validate: schema, status, grade range]
+ B -->|valid rows| C[Clean: normalize + deduplicate]
+ B -->|invalid rows| R[Rejected rows + reason]
+ C --> D[Process: passing-grade rule]
+ D --> E[(SQLite + pipeline logs)]
+ E --> F[Serve: REST API]
+ F --> G[Dashboards + advising sheet]
+```
+
+- Acquire: read CSV upload.
+- Validate: require student ID, subject code, status, grade and term; validate grade and status.
+- Clean: trim values, normalize status and deduplicate with a set.
+- Process: apply the institution's 3.00 passing threshold.
+- Store: save valid rows using parameterized SQLite queries.
+- Serve: expose data to dashboards and REST endpoints.
+
+Full diagram and details: [`docs/pipeline.md`](docs/pipeline.md). The web Pipeline page displays the latest execution and per-stage logs.
+
+## 7. Course topics map
+
+| Required topic | Working location |
+|---|---|
+| Variables, data types, comments, arithmetic | `services/advising.py` `unit_load`; `models/domain.py` grade and unit calculations |
+| Strings, numbers, methods, if/elif, loops | `pipeline/stages.py` validation and clean stages |
+| Lists, tuples, dictionaries | `models/domain.py`, `services/advising.py`, API responses |
+| Functions and modules | `pipeline/run.py`, `services/`, `models/` |
+| Sets and membership | `models/domain.py` `evaluate_student`; `pipeline/stages.py` `CleanStage` |
+| Exceptions and file I/O | `pipeline/stages.py` CSV acquire, custom `PipelineError`; `services/holidays.py` |
+| Recursion | `models/domain.py` `PrerequisiteResolver.dependency_tree` traverses prerequisite chains |
+| Classes, objects, constructors, methods | `models/domain.py` `Student`, `Subject`, `PrerequisiteResolver`; pipeline stages |
+| Access modifiers | `models/domain.py` `AcademicRecord`: `_grade` is protected by convention and `__student_id` is private/name-mangled; `to_dict()` exposes the supported representation |
+| Inheritance and polymorphism | `pipeline/stages.py` `PipelineStage`; subclasses override `process()` |
+| Git/GitHub | Team must add real member commits, branches and pull requests; see section 17 |
+
+## 8. RESTful API
+
+All endpoints return JSON and use `{ "error": "..." }` for errors. Login uses the same session as the web interface.
+
+| Method | Path | Description | Request body | Response | Required role |
+|---|---|---|---|---|---|
+| GET | `/api/subjects` | List curriculum and prerequisite data | none | `{ "data": [...] }` | Any signed-in user |
+| GET | `/api/students` | List student records | none | `{ "data": [...] }` | Adviser / chair |
+| POST | `/api/subjects` | Create a subject | `{"subject_code":"X101","title":"Intro","units":3,"year_level":1,"semester":1}` | 201 + created subject | Program chair |
+| PUT | `/api/subjects/{subject_code}` | Update subject details | `{"title":"Updated title","units":3,"year_level":2,"semester":1}` | 200 + updated subject | Program chair |
+| DELETE | `/api/subjects/{subject_code}` | Delete unreferenced subject | none | 204; 409 if academic records reference it | Program chair |
+| GET | `/api/students/{student_id}/advising` | Completed, remaining, eligible and unit load | none | `{ "data": {...} }` | Own record for student; staff any student |
+| GET | `/api/pipeline/latest` | Latest pipeline run and stage logs | none | `{ "data": {"run":...,"stages":[...]} }` | Adviser / chair |
+
+Status codes include 200, 201, 400, 401, 403, 404 and 409. The subject resource supports create, update and delete through the API; deletion is blocked when academic records reference the subject. The current browser UI exposes subject creation; use the REST API or add edit/delete controls for the live demonstration.
+
+## 9. External APIs
+
+- **Nager.Date Public Holidays API** — https://date.nager.at/ — retrieves Philippine public holidays for the term calendar; no API key. Backend request uses a 5-second timeout, normalizes returned fields, caches by year and raises a friendly error on service failure. Check the provider's current API version and terms before final presentation; the case-study guide notes v3 is scheduled to end on 31 January 2027.
+- No payment provider: the system does not collect money, so payment integration is not applicable.
+
+## 10. Installation and run
+
+Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m scripts.seed
+pip list
+python -m unittest discover -s tests -v
+python app.py
+```
+
+Open http://127.0.0.1:5000. The Flask server is required because this project uses Python logic, SQLite and a REST API. `python -m http.server` only serves static files.
+
+## 11. Environment variables
+
+| Variable | Purpose | Example |
+|---|---|---|
+| `SECRET_KEY` | Flask session signing key | random secret, never commit |
+| `DATABASE_PATH` | SQLite file path | `instance/curriculum_advisor.db` |
+| `FLASK_DEBUG` | Local debug switch | `1` locally; unset/0 in production |
+| `TERM_CALENDAR_COUNTRY` | External calendar country code | `PH` |
+
+## 12. Database setup and sample data
+
+Run `python -m scripts.seed` from the project root. The script first creates a timestamped backup of the configured SQLite database when one exists. It then refreshes the demo academic dataset (subjects, prerequisites, enrollments and eligibility results), while keeping user and student accounts. Existing demo usernames are reset to the documented demo password.
+
+| Table | Seed target |
+|---|---:|
+| users | 60 total: 20 student, 20 adviser, 20 chair |
+| students | 20 |
+| subjects | 20: five per semester across four semesters |
+| prerequisites | 9 |
+| enrollments | 100: five first-semester grade records for each of 20 students |
+| eligibility_results | 0 initially; generated by student advising evaluations |
+| advising_sheets | 20 seeded demonstration records; additional sheets are created when printed |
+| pipeline_runs | 20 seeded demonstration runs |
+| pipeline_stage_logs | 120 seeded stage logs; additional logs are created on each pipeline run |
+
+Fictional demo login accounts (all seeded accounts use the same demo password):
+
+| Role | Username | Password |
+|---|---|---|
+| Student | `student01` | `DemoPass123!` |
+| Adviser | `adviser01` | `DemoPass123!` |
+| Program chair | `chair01` | `DemoPass123!` |
+
+All sample names/emails are fictional. Never import real student information into a public demo database without authorization. Replace the 24-unit demo limit and sample curriculum with official approved rules before real use.
+
+## 13. Testing
+
+Run `python -m unittest discover -s tests -v`. Tests cover grade boundaries, prerequisite membership and recursion, subject validation, pipeline stages, inheritance/polymorphism, API authorization and payload validation, and mocked external API success/failure. Save the actual run output to `docs/test-results.txt` before submission. Tests do not depend on the live holiday API.
+
+## 14. Deployment
+
+A `render.yaml` and `Procfile` are included. Push the project to GitHub, create a Render Blueprint from the repository, confirm the disk and environment variables, then test the live workflow. Render free services may sleep; confirm current plan and persistent disk availability. The deployment is not complete until you have a working public URL and verify login, grade import, API, holiday calendar and printable sheet. Never commit `.env` or real credentials.
+
+## 15. AI slop vs. engineered comparison
+
+Open `/compare`. The page contains a comparison framework and screenshot placeholders. Your team must retain the genuine first generated version in `ai-slop/`, capture both interfaces at the same desktop and mobile dimensions, test both versions, and fill the comparison table with evidence. The unreviewed version must never be deployed publicly. No fake screenshot or fabricated test result is included in this starter project.
+
+| Area | Engineered implementation |
+|---|---|
+| Code structure | Flask routes separated from models, services and pipeline |
+| Readability | Named service methods and pipeline stages |
+| Validation | Server-side form/API and CSV checks |
+| Error handling | Consistent JSON errors, custom pipeline/holiday exceptions |
+| Security | Password hashes, session authentication, role checks, parameterized SQL |
+| Accessibility | Semantic labels, responsive layout, visible focus states |
+| Responsiveness | Desktop, tablet and phone breakpoints |
+| Performance | SQLite indexes can be added as data grows; holiday results cached by year |
+| Tests | unittest and mocked API calls |
+| Documentation | README, architecture and pipeline docs |
+
+## 16. AI usage disclosure
+
+Disclose the AI tools actually used by your group, the prompts/tasks for which they were used, and the human review and tests performed. This project was generated with AI assistance and must be reviewed, understood, tested and adapted by the team before submission.
+
+## 17. Contributors
+
+| Member | GitHub username | Contribution |
+|---|---|---|
+| Add member name | Add username | Add actual role and commits |
+| Add member name | Add username | Add actual role and commits |
+| Add member name | Add username | Add actual role and commits |
+
+Every member must push commits from their own GitHub account, work on a feature branch and participate in a reviewed pull request. A generated project archive does not create real GitHub contribution history.
+
+## Latest interface and dashboard updates
+
+- Student dashboard now separates **Current Subjects** from completed, eligible, and remaining subjects.
+- Eligible subjects remain grouped by curriculum year level and semester.
+- Text sizes, table readability, form labels, and spacing have been increased for easier reading.
+- The **UI Review** page now presents a content-filled basic design beside the refined final design and lists the improvements.
+- The UI Review examples use illustrative sample data. Capture screenshots from the running application and use real project data for formal submission evidence.
+
+### Current subject classification
+
+A subject is displayed under Current Subjects when its enrollment status is `ongoing` or `enrolled`. It is not counted as completed until a passing final grade is recorded. The configured passing rule remains 1.00 through 3.00.
+
+
+## Demo curriculum and accounts
+
+The seed data contains 40 sample subjects across four academic years and two semesters per year (8 semesters total): 3 IT subjects and 2 General Education subjects per semester. It includes 10 fictional student accounts: 2 in Year 1, 3 in Year 2, 2 in Year 3, and 3 in Year 4. Year 2-4 students have grade-history records for all earlier semesters, including selected failed subjects so prerequisite and irregular-student behavior can be tested.
+
+Demo password for all demo accounts: `DemoPass123!`
+
+- Students: `student01` through `student10`
+- Academic Adviser: `adviser01`
+- Program Chair: `chair01`
+
+The curriculum is illustrative sample data, not an official institutional curriculum.
+
+### Featured irregular-student scenario
+
+The demo account `student06` (Jordan Mendoza) represents a Year 3, First Semester student.
+He has completed prior-year subjects, passed four Year 3 First Semester subjects, and failed
+`LN01_CC503` (Software Engineering). For Year 3, Second Semester, `LN01_CC602`
+(Network Administration) and `LN01_CC603` (Information Assurance and Security) require
+`LN01_CC503`, so they appear as blocked until the student retakes and passes it. The failed
+subject appears in the retake-required list for the student, adviser, and printable advising sheet.
+
+
+## Homepage and UI Review
+- The public `/` route now uses the engineered CurricTrack homepage with the existing logo, navy/teal identity, primary account actions, academic progress preview, and feature cards.
+- The `/compare` route presents a grayscale BEFORE · AI SLOP concept beside the AFTER · ENGINEERED DESIGN homepage direction. The BEFORE panel is explicitly labeled as a comparison concept rather than verified historical source evidence.
+
+
+## Architecture
+See [`docs/architecture.md`](docs/architecture.md) for the layered architecture, request flows, role boundaries, and configuration. Advising SQL is isolated in `repositories/`, while domain rules remain in `models/domain.py` and use-case coordination remains in `services/`.
+
+
+### Branding
+The main navigation uses the original user-provided CurricTrack logo and wordmark
+(`static/img/currictrack-brand.webp`) without redrawing or altering the artwork.
+The navigation sizing is responsive so the logo does not collide with navigation links.
+
+
+### Consistent role-based interface
+Student, Academic Adviser, and Program Chair pages share the same navigation,
+color tokens, typography, cards, tables, forms, buttons, and responsive behavior.
+Role-specific links and dashboard actions remain distinct. The supplied original
+CurricTrack brand artwork is used unchanged in the shared navigation.
