@@ -1,1 +1,65 @@
-{% extends 'base.html' %}{% block title %}Students{% endblock %}{% block content %}<div class="page-heading"><p class="eyebrow">ADVISING RECORDS</p><h1>Students</h1><p>Select a student to review their checklist, prerequisites and unit load.</p></div><section class="panel"><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Program</th><th>Year</th><th>Actions</th></tr></thead><tbody>{% for s in students %}<tr><td><b>{{ s.student_id }}</b></td><td>{{ s.full_name }}</td><td>{{ s.program }}</td><td>{{ s.year_level }}</td><td><a class="text-link" href="{{ url_for('student_detail',student_id=s.student_id) }}">Review</a> · <a class="text-link" href="{{ url_for('print_advising',student_id=s.student_id) }}">Save PDF</a></td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <p class="eyebrow">ADVISING RECORDS</p>
+  <h1>Students</h1>
+  <p>Select a student to review their checklist, prerequisites and unit load.</p>
+</div>
+<section class="panel">
+  <form class="student-filters" method="get" action="{{ url_for('students') }}">
+    <label class="student-filter-field" for="student-search">
+      Search by student ID or name
+      <input id="student-search" name="search" type="search" value="{{ search }}" placeholder="Enter an ID or name">
+    </label>
+    <label class="student-filter-field" for="student-program">
+      Program
+      <select id="student-program" name="program">
+        <option value="">All Programs</option>
+        {% for program in programs %}
+        <option value="{{ program }}" {% if selected_program == program %}selected{% endif %}>{{ program }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="student-filter-field" for="student-year">
+      Year Level
+      <select id="student-year" name="year_level">
+        <option value="">All Year Levels</option>
+        {% for year in range(1, 5) %}
+        <option value="{{ year }}" {% if selected_year == year|string %}selected{% endif %}>Year {{ year }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="student-filter-actions">
+      <button class="btn btn-small" type="submit">Apply</button>
+      <a class="text-link" href="{{ url_for('students') }}">Clear filters</a>
+    </div>
+  </form>
+  <p class="student-match-count" aria-live="polite">
+    {{ students|length }} matching {% if students|length == 1 %}student{% else %}students{% endif %}
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Student ID</th><th>Name</th><th>Program</th><th>Year</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td><b>{{ s.student_id }}</b></td>
+          <td>{{ s.full_name }}</td>
+          <td>{{ s.program }}</td>
+          <td>{{ s.year_level }}</td>
+          <td>
+            <a class="text-link" href="{{ url_for('student_detail',student_id=s.student_id) }}">Review</a>
+            · <a class="text-link" href="{{ url_for('download_advising_pdf',student_id=s.student_id) }}">Save PDF</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td class="empty" colspan="5">No students match these search and filter options. <a class="text-link" href="{{ url_for('students') }}">Clear filters</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
