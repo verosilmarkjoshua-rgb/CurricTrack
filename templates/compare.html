@@ -6,26 +6,14 @@
   <section class="design-side design-before">
     <div class="design-side-heading"><span>BEFORE</span><b>AI SLOP</b></div>
     <div class="design-browser">
-      <div class="design-browser-top"><i></i><i></i><i></i><span>Generic academic dashboard</span></div>
-      <div class="slop-nav"><strong>Academic Portal</strong><nav><span>Home</span><span>About</span><span>Features</span><button>Sign In</button></nav></div>
-      <div class="slop-main">
-        <div class="slop-copy"><small>ACADEMIC ADVISING SYSTEM</small><h2>Track your progress.<br>Plan your next step.</h2><p>Manage curriculum requirements, check prerequisites, and plan your next term.</p><div><button>Sign In</button><button>Student Registration</button></div></div>
-        <div class="slop-card"><h3>Academic Progress</h3><div class="slop-chart">72%</div><p>Completed Subjects <b>39</b></p><p>Remaining Subjects <b>16</b></p><p>Total Units <b>165</b></p></div>
-      </div>
-      <div class="slop-features"><article><b>Curriculum Checklist</b><p>View completed and remaining subjects.</p></article><article><b>Prerequisite Advisor</b><p>Check which subjects you may take.</p></article><article><b>Academic Progress</b><p>Monitor your academic progress.</p></article></div>
+      <img class="comparison-image" src="{{ url_for('static',filename='img/before-ui.png') }}" alt="Before UI: unbranded grayscale academic advising homepage">
     </div>
     <p class="design-caption">Unbranded grayscale concept: default typography, weak hierarchy, generic controls, and no distinctive visual identity.</p>
   </section>
   <section class="design-side design-after">
     <div class="design-side-heading"><span>AFTER</span><b>ENGINEERED DESIGN</b></div>
-    <div class="design-browser engineered-browser">
-      <div class="design-browser-top"><i></i><i></i><i></i><span>CurricTrack · Academic Progress Advisor</span></div>
-      <div class="engineered-nav"><img src="{{ url_for('static',filename='img/currictrack-brand.webp') }}" alt="CurricTrack original logo"><nav><span>Home</span><span>About</span><span>Features</span><button>♟ &nbsp;Sign In</button></nav></div>
-      <div class="engineered-main">
-        <div class="engineered-copy"><small>ACADEMIC ADVISING SYSTEM</small><h2>Track your progress.<br><em>Plan your next step.</em></h2><p>CurricTrack helps students, academic advisers, and program chairs manage curriculum requirements, check prerequisites, and plan the next term with confidence.</p><div><button>♟ &nbsp;Sign In</button><button class="outline">⌑ &nbsp;Student Registration</button></div></div>
-        <div class="engineered-card"><div class="engineered-card-title"><b>▥ &nbsp;Academic Progress</b><span>Sample View</span></div><div class="engineered-data"><div class="engineered-ring"><strong>72%</strong><small>Completed</small></div><div class="engineered-list"><p>☑ &nbsp;Completed Subjects <b>39</b></p><p>▤ &nbsp;Remaining Subjects <b>16</b></p><p>▱ &nbsp;Total Units <b>165</b></p></div></div></div>
-      </div>
-      <div class="engineered-features"><article><b>▣ &nbsp;Curriculum Checklist</b><p>View your curriculum, completed subjects, and remaining requirements.</p></article><article><b>▱ &nbsp;Prerequisite Advisor</b><p>Check subject prerequisites and see which courses you may take next term.</p></article><article><b>▥ &nbsp;Academic Progress</b><p>Monitor your completion, unit load, and overall program progress.</p></article></div>
+    <div class="design-browser">
+      <img class="comparison-image" src="{{ url_for('static',filename='img/engineered-ui.png') }}" alt="After UI: CurricTrack engineered academic advising homepage">
     </div>
     <p class="design-caption">The actual CurricTrack visual direction: original logo, navy-and-teal palette, clear hierarchy, purposeful spacing, and academic information grouped by task.</p>
   </section>

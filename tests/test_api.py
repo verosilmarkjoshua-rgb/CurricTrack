@@ -141,5 +141,16 @@ class TestApiEndpoints(unittest.TestCase):
    positions=[nav.index(f'>{label}</a>'.encode()) for label in expected]
    self.assertEqual(positions,sorted(positions),username)
    self.assertEqual(nav.count(b'<a '),len(expected),username)
+ def test_compare_page_uses_before_and_engineered_screenshots(self):
+  response=self.client.get('/compare')
+  self.assertEqual(response.status_code,200)
+  self.assertIn(b'/static/img/before-ui.png',response.data)
+  self.assertIn(b'/static/img/engineered-ui.png',response.data)
+  for image in ('before-ui.png','engineered-ui.png'):
+   image_response=self.client.get(f'/static/img/{image}')
+   self.assertEqual(image_response.status_code,200)
+   self.assertEqual(image_response.mimetype,'image/png')
+   image_response.get_data()
+   image_response.close()
 
 if __name__=='__main__': unittest.main()
