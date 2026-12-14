@@ -1,1 +1,482 @@
-{% extends 'base.html' %}{% block title %}System architecture{% endblock %}{% block content %}<div class="page-heading"><p class="eyebrow">SYSTEM DESIGN</p><h1>System architecture</h1><p>Curriculum Checklist and Prerequisite Advisor · A Python-first academic advising application.</p><div class="legend"><span class="pill pill-green">Live · implemented</span><span class="pill pill-yellow">Simulated · demo data</span><span class="pill pill-gray">Planned · deployment</span></div></div><section class="arch-stack"><article class="arch-layer"><b>01 · USERS</b><div><span>Students</span><span>Academic advisers</span><span>Program chair</span></div></article><div class="connector">HTTPS · session authentication</div><article class="arch-layer"><b>02 · HOSTING &amp; DELIVERY</b><div><span>Render web service · planned deployment</span><span>Nager.Date public API · live integration</span></div></article><div class="connector">HTTP · HTML / CSS / JavaScript</div><article class="arch-layer"><b>03 · FRONTEND</b><div><span>Role dashboards</span><span>Curriculum checklist</span><span>Grade import</span><span>Printable advising sheet</span><span>Architecture / Pipeline pages</span></div></article><div class="connector">Flask routes · JSON</div><article class="arch-layer"><b>04 · BACKEND</b><div><span>Flask app + role guards</span><span>AdvisingService</span><span>Pipeline stages</span><span>Holiday service</span><span>REST API</span></div></article><div class="connector">Parameterized SQL queries</div><article class="arch-layer"><b>05 · DATA</b><div><span>users</span><span>students</span><span>subjects</span><span>prerequisites</span><span>enrollments</span><span>eligibility_results</span><span>advising_sheets</span><span>pipeline logs</span></div></article><div class="connector">Outbound HTTPS · timeout + cache</div><article class="arch-layer"><b>06 · EXTERNAL SERVICES</b><div><span>Nager.Date · Philippine public holidays</span><span>No payment provider (not applicable)</span></div></article></section><section class="content-grid"><article class="panel"><h2>Build &amp; deployment flow</h2><ol class="steps"><li>Local Python development and unittest.</li><li>Push reviewed commits to GitHub.</li><li>Render installs requirements and starts Gunicorn.</li><li>Live URL serves Flask app and persistent database configuration.</li></ol></article><article class="panel"><h2>Runtime flow A · Grade import</h2><ol class="steps"><li>Adviser uploads CSV.</li><li>Acquire reads the file; Validate rejects malformed rows.</li><li>Clean trims values and removes duplicates using a set.</li><li>Process applies grade rules; Store writes valid rows to SQLite.</li><li>Serve exposes results to dashboards and API.</li></ol></article></section><section class="panel"><h2>Runtime flow B · Student advising</h2><ol class="steps"><li>Student or adviser opens a student record.</li><li>AdvisingService loads subjects, prerequisites and grade history.</li><li>Passing completed subjects are collected into a set.</li><li>Prerequisite membership checks identify eligible subjects.</li><li>Unit-load check calculates active units and the printable sheet summarizes progress.</li></ol></section><section class="panel"><h2>Processing pipeline</h2><p>Acquire → Validate → Clean → Process → Store → Serve. Each execution writes stage status, record counts and duration to SQLite.</p><p class="muted">Not yet configured: production Render deployment, live institution curriculum verification, and formal approval workflow. Demo users and curriculum records are fictional and must be replaced with approved institutional data before real use.</p></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}System Architecture · CurricTrack{% endblock %}
+{% block content %}
+<div class="architecture-page">
+  <header class="architecture-header">
+    <p class="architecture-eyebrow">TECHNICAL OVERVIEW</p>
+    <h1>System Architecture</h1>
+    <p class="architecture-subtitle">CurricTrack – Curriculum Tracking and Academic Advising System</p>
+    <p class="architecture-intro">
+      A repository-grounded view of CurricTrack's application layers, academic data model,
+      grade-import pipeline, role-based journeys, and configured deployment path.
+    </p>
+  </header>
+
+  <section class="architecture-status-grid" aria-label="Implementation status">
+    <article class="architecture-status-card">
+      <span class="architecture-status-label">Application features</span>
+      <strong>Implemented in the repository</strong>
+      <p>Flask routes, role-specific dashboards, advising, imports, PDF downloads, and calendar views.</p>
+      <span class="architecture-badge is-implemented">Implemented</span>
+    </article>
+    <article class="architecture-status-card">
+      <span class="architecture-status-label">Data processing</span>
+      <strong>Runs on grade import</strong>
+      <p>CSV rows pass through validation, cleaning, processing, storage, and response stages.</p>
+      <span class="architecture-badge is-conditional">Triggered by upload</span>
+    </article>
+    <article class="architecture-status-card">
+      <span class="architecture-status-label">Database</span>
+      <strong>SQLite persistence configured</strong>
+      <p>Application records use the SQLite schema declared in <code>models/database.py</code>.</p>
+      <span class="architecture-badge is-implemented">Implemented</span>
+    </article>
+    <article class="architecture-status-card">
+      <span class="architecture-status-label">Deployment</span>
+      <strong>Render Blueprint present</strong>
+      <p>The repository declares a service and persistent disk; live health and disk attachment are unverified.</p>
+      <span class="architecture-badge is-unverified">Runtime unverified</span>
+    </article>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="architecture-map-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">01 · COMPONENT MAP</p>
+        <h2 id="architecture-map-title">How a request moves through CurricTrack</h2>
+      </div>
+      <p>Arrows show the primary request and data path. External service availability is not inferred from source code.</p>
+    </div>
+
+    <div class="architecture-map">
+      <section class="architecture-map-layer layer-users" aria-labelledby="layer-users-title">
+        <div class="architecture-layer-label">
+          <span>01</span>
+          <h3 id="layer-users-title">Users</h3>
+        </div>
+        <div class="architecture-node-grid three-nodes">
+          <article class="architecture-node"><strong>Student</strong><span>Own dashboard and advising progress</span></article>
+          <article class="architecture-node"><strong>Academic Adviser</strong><span>Student review and grade import</span></article>
+          <article class="architecture-node"><strong>Program Chair</strong><span>Pipeline controls and program oversight</span></article>
+        </div>
+      </section>
+      <div class="architecture-map-connector"><span>Browser request · Flask session · role-based route checks</span><b aria-hidden="true">↓</b></div>
+
+      <section class="architecture-map-layer layer-presentation" aria-labelledby="layer-presentation-title">
+        <div class="architecture-layer-label">
+          <span>02</span>
+          <h3 id="layer-presentation-title">Presentation tier</h3>
+        </div>
+        <div class="architecture-node-grid three-nodes">
+          <article class="architecture-node"><strong>Jinja templates</strong><span>Shared layout and role-specific pages</span></article>
+          <article class="architecture-node"><strong>Academic workspace</strong><span>Curriculum, students, grades, pipeline, calendar</span></article>
+          <article class="architecture-node"><strong>Static assets</strong><span>Responsive CSS and curriculum search script</span></article>
+        </div>
+      </section>
+      <div class="architecture-map-connector"><span>Routes and request handling · <code>app.py</code></span><b aria-hidden="true">↓</b></div>
+
+      <section class="architecture-map-layer layer-application" aria-labelledby="layer-application-title">
+        <div class="architecture-layer-label">
+          <span>03</span>
+          <h3 id="layer-application-title">Application layer</h3>
+        </div>
+        <div class="architecture-node-grid three-nodes">
+          <article class="architecture-node"><strong>Flask routes</strong><span>Pages, APIs, forms, and downloads</span></article>
+          <article class="architecture-node"><strong>Authentication &amp; authorization</strong><span>Login sessions and role decorators</span></article>
+          <article class="architecture-node"><strong>Configuration</strong><span>Environment settings and app initialization</span></article>
+        </div>
+      </section>
+      <div class="architecture-map-connector"><span>Application services and domain rules</span><b aria-hidden="true">↓</b></div>
+
+      <section class="architecture-map-layer layer-services" aria-labelledby="layer-services-title">
+        <div class="architecture-layer-label">
+          <span>04</span>
+          <h3 id="layer-services-title">Services &amp; domain</h3>
+        </div>
+        <div class="architecture-node-grid">
+          <article class="architecture-node"><strong>AdvisingService</strong><span>Progress, remaining subjects, eligibility, and active load</span></article>
+          <article class="architecture-node"><strong>Grade import pipeline</strong><span>Ordered stages, record checks, run and stage logs</span></article>
+          <article class="architecture-node"><strong>PDF service</strong><span>ReportLab academic-record document generation</span></article>
+          <article class="architecture-node"><strong>Calendar service</strong><span>Holiday lookup through Nager.Date with a timeout and in-process cache</span></article>
+          <article class="architecture-node"><strong>Demo account initializer</strong><span>Conditional, idempotent creation of missing demo accounts and profiles</span></article>
+        </div>
+        <div class="architecture-external-link">
+          <span>CalendarService</span><b aria-hidden="true">↔</b>
+          <span><strong>Nager.Date</strong> public-holiday API over HTTPS</span>
+          <small>Integration is implemented; external availability has not been verified here.</small>
+        </div>
+      </section>
+      <div class="architecture-map-connector"><span>Repository access and SQLite queries</span><b aria-hidden="true">↓</b></div>
+
+      <section class="architecture-map-layer layer-data-access" aria-labelledby="layer-data-title">
+        <div class="architecture-layer-label">
+          <span>05</span>
+          <h3 id="layer-data-title">Data access</h3>
+        </div>
+        <div class="architecture-node-grid three-nodes">
+          <article class="architecture-node"><strong>AdvisingRepository</strong><span>Student, subject, prerequisite, and enrollment reads</span></article>
+          <article class="architecture-node"><strong>SQLite connection</strong><span>Shared <code>get_db()</code> helper and parameterized queries</span></article>
+          <article class="architecture-node"><strong>Route and pipeline queries</strong><span>Some modules query SQLite directly as well as using the repository</span></article>
+        </div>
+      </section>
+      <div class="architecture-map-connector"><span>Persistent application records</span><b aria-hidden="true">↓</b></div>
+
+      <section class="architecture-map-layer layer-database" aria-labelledby="layer-database-title">
+        <div class="architecture-layer-label">
+          <span>06</span>
+          <h3 id="layer-database-title">SQLite database</h3>
+        </div>
+        <div class="architecture-table-list" aria-label="Database tables">
+          <code>users</code><code>students</code><code>subjects</code><code>prerequisites</code>
+          <code>enrollments</code><code>eligibility_results</code><code>advising_sheets</code>
+          <code>pipeline_runs</code><code>pipeline_stage_logs</code>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="tiers-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">02 · THREE-TIER VIEW</p>
+        <h2 id="tiers-title">Application tiers</h2>
+      </div>
+      <p>The codebase separates user-facing pages, application/domain behavior, and persisted records.</p>
+    </div>
+    <div class="architecture-tier-grid">
+      <article class="architecture-tier-card">
+        <span class="architecture-tier-index">TIER 1</span>
+        <h3>Presentation</h3>
+        <ul>
+          <li>Flask-rendered Jinja templates and shared navigation</li>
+          <li>Student, Adviser, and Program Chair dashboards</li>
+          <li>Curriculum, student search, grade import, calendar, and pipeline pages</li>
+          <li>Responsive CSS and small client-side UI enhancements</li>
+        </ul>
+      </article>
+      <div class="architecture-tier-arrow" aria-hidden="true">→</div>
+      <article class="architecture-tier-card">
+        <span class="architecture-tier-index">TIER 2</span>
+        <h3>Application &amp; services</h3>
+        <ul>
+          <li>Flask routes, login session, and role-based access checks</li>
+          <li>Advising and prerequisite calculations</li>
+          <li>Acquire → Validate → Clean → Process → Store → Serve pipeline</li>
+          <li>ReportLab PDF generation, holiday integration, and optional demo initialization</li>
+        </ul>
+      </article>
+      <div class="architecture-tier-arrow" aria-hidden="true">→</div>
+      <article class="architecture-tier-card">
+        <span class="architecture-tier-index">TIER 3</span>
+        <h3>Data &amp; persistence</h3>
+        <ul>
+          <li>SQLite schema initialized by the application</li>
+          <li><code>AdvisingRepository</code> plus direct route/pipeline queries</li>
+          <li>Academic records, curriculum, users, and pipeline execution logs</li>
+          <li>Render Blueprint declares a disk-backed database path; runtime persistence is unverified</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="roles-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">03 · MODULES &amp; ACCESS</p>
+        <h2 id="roles-title">Role-based application modules</h2>
+      </div>
+      <p>Access descriptions reflect route decorators and the existing role-specific navigation.</p>
+    </div>
+    <div class="architecture-role-grid">
+      <article class="architecture-role-card">
+        <div class="architecture-role-heading"><span class="role-mark student-mark">S</span><h3>Student</h3></div>
+        <ul>
+          <li>Personal dashboard and advising progress</li>
+          <li>Curriculum and term-calendar views</li>
+          <li>Completed, remaining, failed/retake, and eligible subjects</li>
+        </ul>
+      </article>
+      <article class="architecture-role-card">
+        <div class="architecture-role-heading"><span class="role-mark adviser-mark">A</span><h3>Academic Adviser</h3></div>
+        <ul>
+          <li>Student list with search and program/year filters</li>
+          <li>Student review and authorized academic-record PDF download</li>
+          <li>Grade CSV import and pipeline monitoring</li>
+        </ul>
+      </article>
+      <article class="architecture-role-card">
+        <div class="architecture-role-heading"><span class="role-mark chair-mark">C</span><h3>Program Chair</h3></div>
+        <ul>
+          <li>Program oversight, curriculum, and student review</li>
+          <li>Pipeline monitoring and manual pipeline execution</li>
+          <li>Authorized academic-record PDF download</li>
+        </ul>
+      </article>
+    </div>
+    <p class="architecture-note">
+      Curriculum and calendar views are available to authenticated roles. Grade import is Adviser-only;
+      manual pipeline execution is Chair-only; student review and PDF download are restricted to Adviser and Chair.
+      The Architecture page itself is not protected by a role decorator.
+    </p>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="pipeline-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">04 · DATA PROCESSING</p>
+        <h2 id="pipeline-title">Grade-history import pipeline</h2>
+      </div>
+      <p>CSV imports run in order. A failure or rejected record is reported; existing enrollment records are not overwritten.</p>
+    </div>
+
+    <div class="architecture-pipeline-scroll" tabindex="0" aria-label="Horizontally scrollable grade import pipeline">
+      <ol class="architecture-pipeline-track">
+        <li class="pipeline-step"><span class="pipeline-step-number">00</span><strong>CSV upload</strong><span>Adviser submits a grade-history file.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">01</span><strong>Acquire</strong><span>Read rows and capture input metrics.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">02</span><strong>Validate</strong><span>Check columns, IDs, statuses, and grade values.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">03</span><strong>Clean</strong><span>Normalize fields and remove in-file duplicates.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">04</span><strong>Process</strong><span>Apply completion and passing-grade rules.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">05</span><strong>Store</strong><span>Check referenced records and existing keys.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">06</span><strong>Serve</strong><span>Return import counts and rejected rows.</span></li>
+        <li class="pipeline-step"><span class="pipeline-step-number">07</span><strong>Advise</strong><span>Recompute progress from stored academic data.</span></li>
+      </ol>
+    </div>
+
+    <div class="architecture-stage-grid">
+      <article class="architecture-stage-card"><span>01 · ACQUIRE</span><h3>Read the uploaded CSV</h3><p>Reads the submitted file and reports how many input rows enter the run.</p></article>
+      <article class="architecture-stage-card"><span>02 · VALIDATE</span><h3>Reject malformed rows</h3><p>Requires the expected fields, non-empty student and subject IDs, supported statuses, and grades from 1 to 5. Final/completed statuses require a grade; blank grades are permitted only for non-final statuses.</p></article>
+      <article class="architecture-stage-card"><span>03 · CLEAN</span><h3>Normalize and deduplicate</h3><p>Trims and normalizes row values, converts supplied grades to numbers, and deduplicates within the file by student, subject, and term.</p></article>
+      <article class="architecture-stage-card"><span>04 · PROCESS</span><h3>Apply academic rules</h3><p>A passing grade is greater than 0 and at most 3.00. A row is passing only when its status is completed; blank or invalid grades are not passing.</p></article>
+      <article class="architecture-stage-card"><span>05 · STORE</span><h3>Check before inserting</h3><p>Verifies the student and subject exist. Existing enrollment keys are rejected rather than overwritten.</p></article>
+      <article class="architecture-stage-card"><span>06 · SERVE</span><h3>Report the outcome</h3><p>Returns successful import counts and rejected-row details for the route to display to the user.</p></article>
+      <article class="architecture-stage-card"><span>07 · ADVISING</span><h3>Use the stored history</h3><p>Advising reads current records and curriculum prerequisites to calculate completed, remaining, eligible, and retake subjects.</p></article>
+    </div>
+
+    <div class="architecture-rejection-branch">
+      <div class="rejection-branch-source"><strong>Validation + Store checks</strong><span aria-hidden="true">↓</span></div>
+      <div class="rejection-branch-card"><strong>Rejected rows</strong><p>Missing or invalid fields, unsupported status/grade combinations, unknown students or subjects, and records already present in the database. Rejections are reported; they do not silently become successful imports.</p></div>
+    </div>
+    <p class="architecture-telemetry-note">
+      Each run is recorded in <code>pipeline_runs</code>; per-stage status, counts, duration, and messages are recorded in <code>pipeline_stage_logs</code>.
+    </p>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="runtime-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">05 · RUNTIME FLOWS</p>
+        <h2 id="runtime-title">Key user and system journeys</h2>
+      </div>
+      <p>These flows follow the current route, service, and persistence behavior.</p>
+    </div>
+
+    <div class="architecture-runtime-grid">
+      <article class="architecture-runtime-card">
+        <div class="architecture-runtime-heading"><span>FLOW A</span><div><h3>Student advising</h3><p>Student role</p></div></div>
+        <ol class="architecture-runtime-steps">
+          <li><span>Student signs in; Flask establishes the session.</span></li>
+          <li><span>The student dashboard route loads the student's profile and history.</span></li>
+          <li><span><code>AdvisingRepository</code> loads curriculum subjects, prerequisites, and enrollments.</span></li>
+          <li><span><code>AdvisingService</code> counts completed subjects only when status is completed and grade passes.</span></li>
+          <li><span>Prerequisite rules determine eligibility; remaining, retake, and active unit load are calculated.</span></li>
+          <li><span>The dashboard renders academic progress and available subject information.</span></li>
+        </ol>
+      </article>
+
+      <article class="architecture-runtime-card">
+        <div class="architecture-runtime-heading"><span>FLOW B</span><div><h3>Adviser grade import</h3><p>Adviser role</p></div></div>
+        <ol class="architecture-runtime-steps">
+          <li><span>An authorized Adviser opens the grade import page and submits a CSV file.</span></li>
+          <li><span>The route starts a pipeline run and passes the file to Acquire.</span></li>
+          <li><span>Validate, Clean, and Process prepare valid rows and identify invalid data.</span></li>
+          <li><span>Store verifies database references and rejects existing enrollment keys.</span></li>
+          <li><span>Serve returns counts and rejected-row details; the page displays the result.</span></li>
+          <li><span>Subsequent advising reads use successfully stored records.</span></li>
+        </ol>
+      </article>
+
+      <article class="architecture-runtime-card">
+        <div class="architecture-runtime-heading"><span>FLOW C</span><div><h3>Academic-record PDF</h3><p>Adviser or Program Chair</p></div></div>
+        <ol class="architecture-runtime-steps">
+          <li><span>An authorized Adviser or Chair selects a student's PDF action.</span></li>
+          <li><span>The protected student-specific PDF route checks the requested student.</span></li>
+          <li><span>Student details, academic history, curriculum, and advising results are loaded.</span></li>
+          <li><span>ReportLab builds a paginated A4 academic record.</span></li>
+          <li><span>Flask sends the PDF as an attachment for download.</span></li>
+        </ol>
+      </article>
+
+      <article class="architecture-runtime-card">
+        <div class="architecture-runtime-heading"><span>FLOW D</span><div><h3>Build and deployment</h3><p>Render configuration</p></div></div>
+        <ol class="architecture-runtime-steps">
+          <li><span>Developer runs the repository's test suite locally; no GitHub Actions workflow is present.</span></li>
+          <li><span>Render Blueprint declares a Python web service and installs <code>requirements.txt</code>.</span></li>
+          <li><span>Configured start command is <code>gunicorn app:app</code>.</span></li>
+          <li><span>Application initialization backs up an existing SQLite file, creates/opens the schema, and applies enabled insert-only initializers.</span></li>
+          <li><span>Database path is <code>/var/data/curriculum_advisor.db</code>; the manifest declares a 1 GB disk mounted at <code>/var/data</code>.</span></li>
+          <li><span>Live deployment health, actual disk attachment, and runtime persistence have not been independently verified.</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="erd-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">06 · DATA MODEL</p>
+        <h2 id="erd-title">Entity relationship diagram</h2>
+      </div>
+      <p>Table names and declared foreign keys are taken from <code>models/database.py</code>; undeclared relationships are intentionally not drawn as foreign keys.</p>
+    </div>
+
+    <div class="architecture-erd-scroll" tabindex="0" aria-label="Horizontally scrollable database entity relationship diagram">
+      <svg class="architecture-erd" viewBox="0 0 1144 700" role="img" aria-labelledby="erd-svg-title erd-svg-desc">
+        <title id="erd-svg-title">CurricTrack SQLite entity relationship diagram</title>
+        <desc id="erd-svg-desc">Nine database tables. Arrows represent only declared foreign keys, including both subject references from prerequisites and the pipeline run to stage log relationship.</desc>
+        <defs>
+          <marker id="erd-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" class="erd-arrow-head"></path>
+          </marker>
+        </defs>
+        <g class="erd-relations" aria-hidden="true">
+          <path d="M274 92 H306" marker-end="url(#erd-arrow)"></path>
+          <path d="M149 174 V275" marker-end="url(#erd-arrow)"></path>
+          <path d="M306 145 H290 V245 H149 V275" marker-end="url(#erd-arrow)"></path>
+          <path d="M431 174 V275" marker-end="url(#erd-arrow)"></path>
+          <path d="M713 174 V235 H431 V275" marker-end="url(#erd-arrow)"></path>
+          <path d="M838 74 H870" marker-end="url(#erd-arrow)"></path>
+          <path d="M838 145 H870" marker-end="url(#erd-arrow)"></path>
+          <path d="M995 425 V520" marker-end="url(#erd-arrow)"></path>
+        </g>
+        <g class="erd-tables">
+          <g class="erd-table">
+            <rect x="24" y="24" width="250" height="150" rx="12"></rect>
+            <text x="42" y="52" class="erd-table-name">users</text>
+            <text x="42" y="80" class="erd-table-field">PK · id</text>
+            <text x="42" y="104" class="erd-table-field">username · role · email</text>
+            <text x="42" y="128" class="erd-table-field">full_name · student_id*</text>
+            <text x="42" y="153" class="erd-table-note">* student_id is not a declared FK</text>
+          </g>
+          <g class="erd-table">
+            <rect x="306" y="24" width="250" height="150" rx="12"></rect>
+            <text x="324" y="52" class="erd-table-name">students</text>
+            <text x="324" y="80" class="erd-table-field">PK · student_id</text>
+            <text x="324" y="104" class="erd-table-field">FK · user_id → users.id (UNIQUE)</text>
+            <text x="324" y="128" class="erd-table-field">full_name · program · year_level</text>
+          </g>
+          <g class="erd-table">
+            <rect x="588" y="24" width="250" height="150" rx="12"></rect>
+            <text x="606" y="52" class="erd-table-name">subjects</text>
+            <text x="606" y="80" class="erd-table-field">PK · subject_code</text>
+            <text x="606" y="104" class="erd-table-field">title · units · year_level</text>
+            <text x="606" y="128" class="erd-table-field">semester · description</text>
+          </g>
+          <g class="erd-table">
+            <rect x="870" y="24" width="250" height="150" rx="12"></rect>
+            <text x="888" y="52" class="erd-table-name">prerequisites</text>
+            <text x="888" y="80" class="erd-table-field">PK · subject_code +</text>
+            <text x="888" y="100" class="erd-table-field">prerequisite_code</text>
+            <text x="888" y="122" class="erd-table-field">Both columns FK → subjects</text>
+            <text x="888" y="146" class="erd-table-field">Self-referential subject join table</text>
+          </g>
+
+          <g class="erd-table">
+            <rect x="24" y="275" width="250" height="150" rx="12"></rect>
+            <text x="42" y="303" class="erd-table-name">advising_sheets</text>
+            <text x="42" y="331" class="erd-table-field">PK · id</text>
+            <text x="42" y="355" class="erd-table-field">FK · student_id → students</text>
+            <text x="42" y="379" class="erd-table-field">FK · adviser_id → users</text>
+            <text x="42" y="404" class="erd-table-field">summary_json · created_at</text>
+          </g>
+          <g class="erd-table">
+            <rect x="306" y="275" width="250" height="150" rx="12"></rect>
+            <text x="324" y="303" class="erd-table-name">enrollments</text>
+            <text x="324" y="331" class="erd-table-field">PK · id</text>
+            <text x="324" y="355" class="erd-table-field">FK · student_id → students</text>
+            <text x="324" y="379" class="erd-table-field">FK · subject_code → subjects</text>
+            <text x="324" y="404" class="erd-table-field">status · grade · term</text>
+          </g>
+          <g class="erd-table">
+            <rect x="588" y="275" width="250" height="150" rx="12"></rect>
+            <text x="606" y="303" class="erd-table-name">eligibility_results</text>
+            <text x="606" y="331" class="erd-table-field">PK · id</text>
+            <text x="606" y="355" class="erd-table-field">student_id · subject_code · eligible</text>
+            <text x="606" y="379" class="erd-table-field">reason · evaluated_at</text>
+            <text x="606" y="404" class="erd-table-note">No declared foreign keys</text>
+          </g>
+          <g class="erd-table">
+            <rect x="870" y="275" width="250" height="150" rx="12"></rect>
+            <text x="888" y="303" class="erd-table-name">pipeline_runs</text>
+            <text x="888" y="331" class="erd-table-field">PK · id</text>
+            <text x="888" y="355" class="erd-table-field">started_at · finished_at</text>
+            <text x="888" y="379" class="erd-table-field">status · message</text>
+          </g>
+          <g class="erd-table">
+            <rect x="870" y="520" width="250" height="135" rx="12"></rect>
+            <text x="888" y="548" class="erd-table-name">pipeline_stage_logs</text>
+            <text x="888" y="576" class="erd-table-field">PK · id</text>
+            <text x="888" y="600" class="erd-table-field">FK · run_id → pipeline_runs.id</text>
+            <text x="888" y="624" class="erd-table-field">stage · status · counts · duration</text>
+            <text x="888" y="646" class="erd-table-field">message</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <ul class="architecture-relationship-list">
+      <li><strong>Users → Students:</strong> <code>students.user_id</code> references <code>users.id</code> and is unique.</li>
+      <li><strong>Students and subjects → Enrollments:</strong> enrollments reference both; they represent a many-to-many association with term, status, and grade data.</li>
+      <li><strong>Subjects → Prerequisites:</strong> both <code>subject_code</code> and <code>prerequisite_code</code> reference <code>subjects.subject_code</code>, forming a self-referential many-to-many relation.</li>
+      <li><strong>Students and users → Advising sheets:</strong> <code>student_id</code> references students and <code>adviser_id</code> references users.</li>
+      <li><strong>Pipeline runs → Stage logs:</strong> <code>pipeline_stage_logs.run_id</code> references <code>pipeline_runs.id</code>.</li>
+      <li><strong>Eligibility results:</strong> the schema declares no foreign keys for this table; none are implied in the diagram.</li>
+    </ul>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="initializer-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">07 · INITIALIZATION &amp; OPERATIONS</p>
+        <h2 id="initializer-title">Safe startup behavior and deployment boundaries</h2>
+      </div>
+      <p>Startup provisioning is separate from the full manual seed script.</p>
+    </div>
+    <div class="architecture-operations-grid">
+      <article class="architecture-operation-card">
+        <span class="architecture-operation-label">SAFE INITIALIZER</span>
+        <h3>Opt-in curriculum and demo provisioning</h3>
+        <ul>
+          <li><code>CURRICULUM_INIT_ENABLED</code> inserts missing subjects and prerequisite relationships from the original CSV.</li>
+          <li>Controlled by <code>DEMO_ACCOUNTS_ENABLED</code>; the configuration and checked-in examples default it to disabled.</li>
+          <li>The Render Blueprint enables curriculum restoration but leaves demo accounts and academic data disabled until explicitly opted in.</li>
+          <li>Creates only missing demo users and student profiles, uses the existing password-hashing implementation, and does not reset existing passwords or overwrite academic records.</li>
+          <li><code>DEMO_DATA_ENABLED</code> separately opts in to missing demo academic records and requires curriculum and demo-account provisioning.</li>
+          <li>It is idempotent and does not call the full seed script.</li>
+          <li>No demo password, secret key, or other credential is displayed on this page.</li>
+        </ul>
+      </article>
+      <article class="architecture-operation-card is-warning">
+        <span class="architecture-operation-label">MANUAL ONLY · DESTRUCTIVE</span>
+        <h3><code>scripts/seed.py</code> is not an app initializer</h3>
+        <p>The full seed script rebuilds curriculum and academic-record data. It must remain an explicit operator action and is not run automatically during startup or deployment.</p>
+        <p class="architecture-callout">Do not treat “demo-account initialization enabled” as permission to run the full seed script.</p>
+      </article>
+      <article class="architecture-operation-card is-unverified-card">
+        <span class="architecture-operation-label">RENDER BLUEPRINT</span>
+        <h3>Declared configuration, not runtime proof</h3>
+        <ul>
+          <li>Python web service; build command installs <code>requirements.txt</code>.</li>
+          <li>Start command: <code>gunicorn app:app</code>.</li>
+          <li>SQLite path: <code>/var/data/curriculum_advisor.db</code>.</li>
+          <li>A 1 GB persistent disk is declared at <code>/var/data</code>.</li>
+        </ul>
+        <p class="architecture-callout">This source inspection does not verify a live service, successful deployment, mounted disk, or persistence after restart.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="architecture-footer">
+    <strong>Source of truth:</strong> current application routes, schema, pipeline, services, templates, configuration, and Render Blueprint.
+    Deployment/runtime claims are explicitly marked where they cannot be established from repository files alone.
+  </footer>
+</div>
+{% endblock %}

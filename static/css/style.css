@@ -373,3 +373,142 @@ tr:hover td .text-link{color:#55e5d6}
 .engineered-copy h2{color:#f4f8fa}
 .engineered-copy h2 em{color:#55d9ce}
 .engineered-copy p{color:#d0dce3}
+
+/* Repository-grounded System Architecture page */
+.architecture-page{display:grid;gap:22px;max-width:1480px;margin:0 auto 54px;color:#243a4b}
+.architecture-header{padding:10px 4px 2px}
+.architecture-eyebrow{margin:0 0 8px;color:#087b76;font-size:11px;font-weight:800;letter-spacing:.14em}
+.architecture-header h1{margin:0;color:#102d4a;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.035em}
+.architecture-subtitle{margin:9px 0 8px;color:#087b76;font-size:clamp(15px,1.8vw,20px);font-weight:750}
+.architecture-intro{max-width:870px;margin:0;color:#5a6f7e;font-size:15px;line-height:1.65}
+.architecture-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.architecture-status-card,.architecture-panel,.architecture-tier-card,.architecture-role-card,.architecture-runtime-card,.architecture-operation-card{background:#fff;border:1px solid #dce7eb;border-radius:16px;box-shadow:0 5px 16px rgba(13,42,59,.055)}
+.architecture-status-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px}
+.architecture-status-label,.architecture-operation-label{color:#647987;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.architecture-status-card strong{color:#102d4a;font-size:15px;line-height:1.35}
+.architecture-status-card p{flex:1;margin:0;color:#607482;font-size:12px;line-height:1.55}
+.architecture-badge{display:inline-flex;align-items:center;min-height:25px;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:800}
+.architecture-badge.is-implemented{background:#e5f5f2;color:#08736e}
+.architecture-badge.is-conditional{background:#eef4f8;color:#315b72}
+.architecture-badge.is-unverified{background:#fff3dd;color:#8a5a12}
+.architecture-panel{min-width:0;padding:clamp(18px,2.4vw,30px)}
+.architecture-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:21px}
+.architecture-section-heading h2{margin:0;color:#102d4a;font-size:clamp(20px,2.5vw,27px);line-height:1.2}
+.architecture-section-heading>p{max-width:470px;margin:0;color:#607482;font-size:12px;line-height:1.6}
+.architecture-section-heading code,.architecture-page code{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+.architecture-map{display:grid;gap:0}
+.architecture-map-layer{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;gap:16px;padding:17px 18px;border:1px solid #e0e9ed;border-left:4px solid #0b9a91;border-radius:13px;background:#fbfdfe}
+.layer-users{border-left-color:#0b9a91}.layer-presentation{border-left-color:#3188a6}.layer-application{border-left-color:#3a73a8}.layer-services{border-left-color:#7b69ad}.layer-data-access{border-left-color:#bf8b3d}.layer-database{border-left-color:#43836e}
+.architecture-layer-label{display:flex;align-items:center;gap:10px}
+.architecture-layer-label>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#e6f4f3;color:#087b76;font-size:10px;font-weight:850}
+.architecture-layer-label h3{margin:0;color:#18374e;font-size:14px;line-height:1.3}
+.architecture-node-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.architecture-node-grid.three-nodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.architecture-node{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 12px;border:1px solid #e1eaee;border-radius:10px;background:#fff}
+.architecture-node strong{color:#15364e;font-size:12px;line-height:1.35}
+.architecture-node span{color:#647987;font-size:10px;line-height:1.5}
+.architecture-map-connector{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:43px;padding:5px;color:#6b808d;text-align:center}
+.architecture-map-connector span{font-size:10px;font-weight:650}
+.architecture-map-connector b{color:#0a8e85;font-size:19px;line-height:1}
+.architecture-external-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:13px 0 0;padding:10px 12px;border:1px dashed #bfced5;border-radius:10px;background:#fff}
+.architecture-external-link>span{color:#315163;font-size:11px}
+.architecture-external-link>b{color:#087b76;font-size:16px}
+.architecture-external-link small{flex-basis:100%;color:#71838e;font-size:10px}
+.architecture-table-list{display:flex;flex-wrap:wrap;gap:8px}
+.architecture-table-list code{padding:7px 10px;border:1px solid #d4e4e6;border-radius:8px;background:#fff;color:#155d5c;font-size:11px}
+.architecture-tier-grid{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:10px}
+.architecture-tier-card{padding:19px;border-top:3px solid #078f85;box-shadow:none}
+.architecture-tier-index{color:#087b76;font-size:10px;font-weight:850;letter-spacing:.12em}
+.architecture-tier-card h3{margin:7px 0 12px;color:#102d4a;font-size:17px}
+.architecture-tier-card ul,.architecture-role-card ul,.architecture-operation-card ul{margin:0;padding-left:18px;color:#526b7a;font-size:12px;line-height:1.65}
+.architecture-tier-card li+li,.architecture-role-card li+li,.architecture-operation-card li+li{margin-top:5px}
+.architecture-tier-arrow{display:grid;place-items:center;color:#0a9187;font-size:23px;font-weight:700}
+.architecture-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.architecture-role-card{padding:18px;box-shadow:none}
+.architecture-role-heading{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.architecture-role-heading h3{margin:0;color:#102d4a;font-size:16px}
+.role-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;font-size:13px;font-weight:850}
+.student-mark{background:#e7f3fa;color:#287096}.adviser-mark{background:#e5f5f2;color:#08736e}.chair-mark{background:#f0ebf9;color:#705b9c}
+.architecture-note{margin:15px 0 0;padding:12px 14px;border-left:3px solid #0b9a91;border-radius:0 9px 9px 0;background:#f3f8fa;color:#506a79;font-size:11px;line-height:1.65}
+.architecture-pipeline-scroll,.architecture-erd-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#9bb5c0 #edf3f5}
+.architecture-pipeline-scroll:focus-visible,.architecture-erd-scroll:focus-visible{outline:2px solid #078f85;outline-offset:3px}
+.architecture-pipeline-track{display:grid;grid-template-columns:repeat(8,minmax(130px,1fr));gap:12px;min-width:1190px;margin:0;padding:4px 2px 13px;list-style:none}
+.pipeline-step{position:relative;display:flex;flex-direction:column;gap:8px;min-height:145px;padding:13px;border:1px solid #dce7eb;border-radius:12px;background:#fbfdfe}
+.pipeline-step:not(:last-child):after{position:absolute;top:52%;right:-13px;z-index:1;content:"→";color:#087b76;font-size:17px;font-weight:800}
+.pipeline-step-number{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#e5f5f2;color:#087b76;font-size:11px;font-weight:850}
+.pipeline-step strong{color:#15364e;font-size:12px}
+.pipeline-step>span:last-child{color:#617784;font-size:10px;line-height:1.5}
+.architecture-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+.architecture-stage-card{padding:15px;border:1px solid #e1eaee;border-radius:11px;background:#fff}
+.architecture-stage-card>span{color:#087b76;font-size:9px;font-weight:850;letter-spacing:.1em}
+.architecture-stage-card h3{margin:6px 0;color:#15364e;font-size:13px}
+.architecture-stage-card p,.architecture-operation-card p{margin:0;color:#607482;font-size:11px;line-height:1.6}
+.architecture-rejection-branch{display:grid;grid-template-columns:minmax(150px,.32fr) minmax(0,1fr);align-items:center;gap:14px;margin-top:18px;padding:14px;border:1px solid #f0dfda;border-radius:12px;background:#fffaf8}
+.rejection-branch-source{display:flex;flex-direction:column;align-items:center;gap:6px;color:#77534c;text-align:center;font-size:11px}
+.rejection-branch-source span{color:#b0523e;font-size:21px;line-height:1}
+.rejection-branch-card{padding:12px 14px;border-left:3px solid #c46b57;border-radius:0 9px 9px 0;background:#fff;color:#61473f}
+.rejection-branch-card strong{font-size:12px}
+.rejection-branch-card p{margin:4px 0 0;font-size:11px;line-height:1.55}
+.architecture-telemetry-note{margin:14px 0 0;color:#637986;font-size:11px;line-height:1.55}
+.architecture-runtime-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.architecture-runtime-card{min-width:0;padding:18px;box-shadow:none}
+.architecture-runtime-heading{display:flex;align-items:flex-start;gap:11px;margin-bottom:15px}
+.architecture-runtime-heading>span{flex:0 0 auto;padding:6px 8px;border-radius:7px;background:#e6f4f3;color:#087b76;font-size:9px;font-weight:850;letter-spacing:.08em}
+.architecture-runtime-heading h3{margin:0;color:#102d4a;font-size:15px}
+.architecture-runtime-heading p{margin:4px 0 0;color:#70828d;font-size:10px}
+.architecture-runtime-steps{counter-reset:runtime;display:grid;gap:0;margin:0;padding:0;list-style:none}
+.architecture-runtime-steps li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;min-height:43px;padding:0 0 12px}
+.architecture-runtime-steps li:before{z-index:1;display:grid;place-items:center;width:27px;height:27px;border:1px solid #c7e5e1;border-radius:50%;background:#f0f9f8;color:#087b76;content:counter(runtime);counter-increment:runtime;font-size:10px;font-weight:850}
+.architecture-runtime-steps li:not(:last-child):after{position:absolute;top:26px;bottom:0;left:13px;border-left:1px solid #cbdcde;content:""}
+.architecture-runtime-steps li span{padding-top:4px;color:#526b7a;font-size:11px;line-height:1.55}
+.architecture-erd-scroll{padding:4px 1px 12px}
+.architecture-erd{display:block;width:100%;min-width:1080px;height:auto}
+.erd-relations path{fill:none;stroke:#0b8d85;stroke-width:2}
+.erd-arrow-head{fill:#0b8d85}
+.erd-table rect{fill:#fff;stroke:#cbdce2;stroke-width:1.5}
+.erd-table-name{fill:#123a52;font-family:inherit;font-size:17px;font-weight:800}
+.erd-table-field{fill:#4f6878;font-family:inherit;font-size:12px}
+.erd-table-note{fill:#788b96;font-family:inherit;font-size:10px;font-style:italic}
+.architecture-relationship-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;margin:13px 0 0;padding-left:19px;color:#526b7a;font-size:11px;line-height:1.6}
+.architecture-relationship-list strong{color:#23475b}
+.architecture-relationship-list code{color:#155d5c}
+.architecture-operations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.architecture-operation-card{padding:18px;box-shadow:none}
+.architecture-operation-card h3{margin:8px 0 12px;color:#102d4a;font-size:15px;line-height:1.4}
+.architecture-operation-card p+p{margin-top:10px}
+.architecture-operation-card.is-warning{border-top:3px solid #c46b57}
+.architecture-operation-card.is-warning .architecture-operation-label{color:#a75342}
+.architecture-operation-card.is-unverified-card{border-top:3px solid #c28a37}
+.architecture-operation-card.is-unverified-card .architecture-operation-label{color:#8a5a12}
+.architecture-callout{padding:10px 11px;border-radius:8px;background:#fff4e3;color:#75541c!important;font-size:10px!important}
+.architecture-footer{padding:2px 3px 8px;color:#667d8a;font-size:11px;line-height:1.6}
+.architecture-footer strong{color:#355568}
+@media(max-width:1050px){
+  .architecture-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .architecture-node-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .architecture-node-grid:not(.three-nodes){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .architecture-operations-grid{grid-template-columns:1fr 1fr}
+  .architecture-operation-card:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .architecture-section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+  .architecture-section-heading>p{max-width:none}
+  .architecture-map-layer{grid-template-columns:1fr;gap:12px;padding:14px}
+  .architecture-tier-grid{grid-template-columns:1fr}
+  .architecture-tier-arrow{transform:rotate(90deg);height:22px}
+  .architecture-role-grid,.architecture-runtime-grid{grid-template-columns:1fr}
+  .architecture-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .architecture-relationship-list{grid-template-columns:1fr}
+  .architecture-runtime-card{padding:15px}
+}
+@media(max-width:520px){
+  .architecture-page{gap:15px}
+  .architecture-status-grid,.architecture-stage-grid,.architecture-operations-grid{grid-template-columns:1fr}
+  .architecture-operation-card:last-child{grid-column:auto}
+  .architecture-status-card{padding:15px}
+  .architecture-panel{padding:16px}
+  .architecture-node-grid,.architecture-node-grid.three-nodes{grid-template-columns:1fr}
+  .architecture-rejection-branch{grid-template-columns:1fr;gap:8px}
+  .rejection-branch-source{flex-direction:row;justify-content:center}
+  .rejection-branch-source span{transform:rotate(90deg)}
+}

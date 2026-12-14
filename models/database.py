@@ -61,6 +61,7 @@ def get_db():
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         g.db = sqlite3.connect(path)
         g.db.row_factory = sqlite3.Row
+        g.db.execute("PRAGMA busy_timeout = 30000")
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db
 
@@ -76,8 +77,5 @@ def init_db():
 
 def init_app(app):
     app.teardown_appcontext(close_db)
-    with app.app_context():
-        init_db()
-        if app.config.get("DEMO_ACCOUNTS_ENABLED", False):
-            from services.demo_accounts import ensure_demo_accounts
-            ensure_demo_accounts(get_db())
+    from services.deployment_initializer import initialize_deployment
+    initialize_deployment(app)

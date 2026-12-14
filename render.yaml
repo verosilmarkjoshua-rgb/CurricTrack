@@ -9,8 +9,12 @@ services:
         generateValue: true
       - key: DATABASE_PATH
         value: /var/data/curriculum_advisor.db
-      - key: DEMO_ACCOUNTS_ENABLED
+      - key: CURRICULUM_INIT_ENABLED
         value: "true"
+      - key: DEMO_ACCOUNTS_ENABLED
+        value: "false"
+      - key: DEMO_DATA_ENABLED
+        value: "false"
       - key: TERM_CALENDAR_COUNTRY
         value: PH
     disk:

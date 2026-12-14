@@ -21,27 +21,13 @@ STAFF = (
 
 
 def ensure_demo_accounts(db):
-    usernames = [
-        *(f"student{index:02d}" for index in range(1, len(STUDENTS) + 1)),
-        *(username for username, _, _ in STAFF),
-    ]
-    existing_usernames = {
-        row["username"]
-        for row in db.execute(
-            "SELECT username FROM users WHERE username IN ({})".format(
-                ",".join("?" for _ in usernames)
-            ),
-            usernames,
-        ).fetchall()
-    }
-    password_hashes = {
-        username: generate_password_hash(DEMO_PASSWORD)
-        for username in usernames
-        if username not in existing_usernames
+    result = {
+        "accounts": {"inserted": 0, "skipped": 0, "rejected": 0},
+        "profiles": {"inserted": 0, "skipped": 0, "rejected": 0},
     }
 
-    with db:
-        db.execute("BEGIN IMMEDIATE")
+    db.execute("BEGIN IMMEDIATE")
+    try:
         for index, (year_level, student_id, full_name) in enumerate(STUDENTS, 1):
             username = f"student{index:02d}"
             email = f"{username}@example.test"
@@ -50,15 +36,12 @@ def ensure_demo_accounts(db):
                 (username,),
             ).fetchone()
             if user is None:
-                password_hash = password_hashes.get(username)
-                if password_hash is None:
-                    password_hash = generate_password_hash(DEMO_PASSWORD)
                 cursor = db.execute(
                     "INSERT INTO users(username,password_hash,role,full_name,email,student_id) "
                     "VALUES(?,?,?,?,?,?)",
                     (
                         username,
-                        password_hash,
+                        generate_password_hash(DEMO_PASSWORD),
                         "student",
                         full_name,
                         email,
@@ -66,8 +49,10 @@ def ensure_demo_accounts(db):
                     ),
                 )
                 profile_user_id = cursor.lastrowid
+                result["accounts"]["inserted"] += 1
             else:
                 profile_user_id = None
+                result["accounts"]["skipped"] += 1
                 if user["role"] == "student" and user["student_id"] == student_id:
                     linked_profile = db.execute(
                         "SELECT student_id FROM students WHERE user_id=?",
@@ -86,6 +71,9 @@ def ensure_demo_accounts(db):
                     "VALUES(?,?,?,?)",
                     (student_id, profile_user_id, full_name, year_level),
                 )
+                result["profiles"]["inserted"] += 1
+            else:
+                result["profiles"]["skipped"] += 1
 
         for username, role, full_name in STAFF:
             existing = db.execute(
@@ -93,17 +81,22 @@ def ensure_demo_accounts(db):
                 (username,),
             ).fetchone()
             if existing is None:
-                password_hash = password_hashes.get(username)
-                if password_hash is None:
-                    password_hash = generate_password_hash(DEMO_PASSWORD)
                 db.execute(
                     "INSERT INTO users(username,password_hash,role,full_name,email) "
                     "VALUES(?,?,?,?,?)",
                     (
                         username,
-                        password_hash,
+                        generate_password_hash(DEMO_PASSWORD),
                         role,
                         full_name,
                         f"{username}@example.test",
                     ),
                 )
+                result["accounts"]["inserted"] += 1
+            else:
+                result["accounts"]["skipped"] += 1
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return result
