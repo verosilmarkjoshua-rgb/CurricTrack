@@ -222,6 +222,14 @@ Demo password for all demo accounts: `DemoPass123!`
 - Academic Adviser: `adviser01`
 - Program Chair: `chair01`
 
+Demo-account provisioning runs during application initialization only when
+`DEMO_ACCOUNTS_ENABLED=true`. The local `.env.example` and included Render
+blueprint explicitly enable it for demonstration deployments. Disable this
+setting before deploying to a production environment that should not provide
+public demo access. Startup provisioning adds missing accounts and student
+profiles only; it does not run `scripts/seed.py` or reset curriculum or academic
+records.
+
 The curriculum is illustrative sample data, not an official institutional curriculum.
 
 ### Featured irregular-student scenario
