@@ -9,6 +9,8 @@ services:
         generateValue: true
       - key: DATABASE_PATH
         value: /var/data/curriculum_advisor.db
+      - key: DEMO_ACCOUNTS_ENABLED
+        value: "true"
       - key: TERM_CALENDAR_COUNTRY
         value: PH
     disk:

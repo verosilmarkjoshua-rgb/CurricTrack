@@ -78,3 +78,6 @@ def init_app(app):
     app.teardown_appcontext(close_db)
     with app.app_context():
         init_db()
+        if app.config.get("DEMO_ACCOUNTS_ENABLED", False):
+            from services.demo_accounts import ensure_demo_accounts
+            ensure_demo_accounts(get_db())

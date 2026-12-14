@@ -10,8 +10,8 @@ from werkzeug.security import generate_password_hash
 from app import create_app
 from config import Config
 from models.database import get_db
+from services.demo_accounts import DEMO_PASSWORD, STUDENTS
 
-DEMO_PASSWORD = "DemoPass123!"
 SUBJECTS = [
     ('LN01_CC101', 'Introduction to Computing', 3, 1, 1, 'IT', []),
     ('LN01_CC102', 'Computer Programming 1', 3, 1, 1, 'IT', []),
@@ -53,20 +53,6 @@ SUBJECTS = [
     ('LN01_CC803', 'Emerging Technologies', 3, 4, 2, 'IT', ['LN01_CC703']),
     ('LN01_CC804', 'Contemporary World Issues', 3, 4, 2, 'General Education', []),
     ('LN01_CC805', 'Career Development', 3, 4, 2, 'General Education', []),
-]
-
-# Two Year 1 students, three Year 2, two Year 3, and three Year 4 students.
-STUDENTS = [
-    (1, "26-LN-0001", "Alex Rivera"),
-    (1, "26-LN-0002", "Jamie Santos"),
-    (2, "26-LN-0003", "Taylor Reyes"),
-    (2, "26-LN-0004", "Morgan Cruz"),
-    (2, "26-LN-0005", "Casey Garcia"),
-    (3, "26-LN-0006", "Jordan Mendoza"),
-    (3, "26-LN-0007", "Riley Flores"),
-    (4, "26-LN-0008", "Avery Castillo"),
-    (4, "26-LN-0009", "Quinn Dela Cruz"),
-    (4, "26-LN-0010", "Cameron Lim"),
 ]
 
 def backup_database():
