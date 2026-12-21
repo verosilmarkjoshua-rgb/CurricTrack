@@ -581,6 +581,30 @@ class SchedulingService:
         )
         self.db.commit()
 
+
+    def delete_term(self, term_id):
+        term = self.repository.get_term(term_id)
+        if not term:
+            raise ValueError("Academic term not found")
+
+        offerings = self.db.execute(
+            "SELECT COUNT(*) FROM subject_offerings WHERE term_id=?", (term_id,)
+        ).fetchone()[0]
+        student_schedules = self.db.execute(
+            "SELECT COUNT(*) FROM student_schedules WHERE academic_year=? AND semester=?",
+            (term["academic_year"], term["semester"]),
+        ).fetchone()[0]
+
+        if offerings or student_schedules:
+            raise ValueError(
+                "This academic term already has subject offerings or student schedules. "
+                "Archive it instead of deleting it to protect academic records."
+            )
+
+        self.db.execute("DELETE FROM academic_terms WHERE id=?", (term_id,))
+        self.db.commit()
+
+
     def create_offering(self, term_id, subject_code, color="#168bff", status="draft"):
         if not self.repository.get_term(term_id):
             raise ValueError("Academic term not found")
