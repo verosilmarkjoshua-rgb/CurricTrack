@@ -1,6 +1,7 @@
 """Non-destructive, opt-in database provisioning for application startup."""
 
 import csv
+import json
 import logging
 import os
 import re
@@ -359,6 +360,173 @@ def _verify_integrity(db):
     return {"integrity_check": "ok", "foreign_key_violations": 0}
 
 
+
+def _load_demo_calendar():
+    """Load the local demo calendar snapshot shipped with the application."""
+    path = PROJECT_ROOT / "data" / "raw" / "demo_calendar.json"
+    try:
+        with path.open(encoding="utf-8") as source:
+            payload = json.load(source)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Unable to read demo calendar records: {path}") from exc
+    required = {
+        "terms", "offerings", "sections", "meetings", "section_assignments",
+        "student_schedules", "student_schedule_subjects",
+        "student_schedule_meetings",
+    }
+    if not isinstance(payload, dict) or not required.issubset(payload):
+        raise RuntimeError("The demo calendar file is missing required record groups.")
+    return payload
+
+
+def _insert_missing_demo_calendar(db, payload):
+    """Provision demo term, offerings, class calendar and student timetables additively."""
+    counts = {
+        key: {"inserted": 0, "skipped": 0}
+        for key in (
+            "terms", "offerings", "sections", "meetings",
+            "section_assignments", "student_schedules",
+            "student_schedule_subjects", "student_schedule_meetings",
+        )
+    }
+    chair = db.execute(
+        "SELECT id FROM users WHERE username='chair01' AND role='chair'"
+    ).fetchone()
+    chair_id = chair["id"] if chair else None
+    term_ids = {}
+
+    with _transaction(db):
+        for row in payload["terms"]:
+            db.execute(
+                "INSERT OR IGNORE INTO academic_terms"
+                "(academic_year,semester,start_date,end_date,status,created_by) "
+                "VALUES(?,?,?,?,?,?)",
+                (row["academic_year"], row["semester"], row["start_date"],
+                 row["end_date"], row["status"], chair_id),
+            )
+            term = db.execute(
+                "SELECT id FROM academic_terms WHERE academic_year=? AND semester=?",
+                (row["academic_year"], row["semester"]),
+            ).fetchone()
+            term_ids[(row["academic_year"], row["semester"])] = term["id"]
+            counts["terms"]["inserted" if db.execute(
+                "SELECT changes()"
+            ).fetchone()[0] else "skipped"] += 1
+
+        offering_ids = {}
+        for row in payload["offerings"]:
+            term_id = term_ids[(row["academic_year"], row["semester"])]
+            before = db.total_changes
+            db.execute(
+                "INSERT OR IGNORE INTO subject_offerings(term_id,subject_code,color,status) "
+                "VALUES(?,?,?,?)",
+                (term_id, row["subject_code"], row["color"], row["status"]),
+            )
+            offering_ids[(row["academic_year"], row["semester"], row["subject_code"])] = db.execute(
+                "SELECT id FROM subject_offerings WHERE term_id=? AND subject_code=?",
+                (term_id, row["subject_code"]),
+            ).fetchone()["id"]
+            counts["offerings"]["inserted" if db.total_changes > before else "skipped"] += 1
+
+        section_ids = {}
+        for row in payload["sections"]:
+            key = (row["academic_year"], row["semester"], row["subject_code"])
+            offering_id = offering_ids[key]
+            before = db.total_changes
+            db.execute(
+                "INSERT OR IGNORE INTO class_sections(offering_id,section_code,status) "
+                "VALUES(?,?,?)",
+                (offering_id, row["section_code"], row["status"]),
+            )
+            section_ids[key + (row["section_code"],)] = db.execute(
+                "SELECT id FROM class_sections WHERE offering_id=? AND section_code=?",
+                (offering_id, row["section_code"]),
+            ).fetchone()["id"]
+            counts["sections"]["inserted" if db.total_changes > before else "skipped"] += 1
+
+        for row in payload["meetings"]:
+            key = (row["academic_year"], row["semester"], row["subject_code"])
+            offering_id = offering_ids[key]
+            section_id = section_ids[key + (row["section_code"],)]
+            exists = db.execute(
+                "SELECT 1 FROM class_meetings WHERE section_id=? AND day_of_week=? "
+                "AND start_time=? AND end_time=? AND COALESCE(room,'')=?",
+                (section_id, row["day_of_week"], row["start_time"],
+                 row["end_time"], row["room"] or ""),
+            ).fetchone()
+            if exists:
+                counts["meetings"]["skipped"] += 1
+            else:
+                db.execute(
+                    "INSERT INTO class_meetings"
+                    "(offering_id,section_id,day_of_week,start_time,end_time,room) "
+                    "VALUES(?,?,?,?,?,?)",
+                    (offering_id, section_id, row["day_of_week"],
+                     row["start_time"], row["end_time"], row["room"]),
+                )
+                counts["meetings"]["inserted"] += 1
+
+        for row in payload["section_assignments"]:
+            key = (row["academic_year"], row["semester"], row["subject_code"], row["section_code"])
+            section_id = section_ids[key]
+            before = db.total_changes
+            db.execute(
+                "INSERT OR IGNORE INTO student_section_assignments(student_id,section_id,assigned_by) "
+                "VALUES(?,?,?)",
+                (row["student_id"], section_id, chair_id),
+            )
+            counts["section_assignments"]["inserted" if db.total_changes > before else "skipped"] += 1
+
+        schedule_ids = {}
+        for row in payload["student_schedules"]:
+            before = db.total_changes
+            db.execute(
+                "INSERT OR IGNORE INTO student_schedules"
+                "(student_id,academic_year,semester,status,created_by) VALUES(?,?,?,?,?)",
+                (row["student_id"], row["academic_year"], row["semester"],
+                 row["status"], chair_id),
+            )
+            schedule_ids[(row["student_id"], row["academic_year"], row["semester"])] = db.execute(
+                "SELECT id FROM student_schedules WHERE student_id=? AND academic_year=? AND semester=?",
+                (row["student_id"], row["academic_year"], row["semester"]),
+            ).fetchone()["id"]
+            counts["student_schedules"]["inserted" if db.total_changes > before else "skipped"] += 1
+
+        for row in payload["student_schedule_subjects"]:
+            schedule_id = schedule_ids[(row["student_id"], row["academic_year"], row["semester"])]
+            before = db.total_changes
+            db.execute(
+                "INSERT OR IGNORE INTO student_schedule_subjects"
+                "(schedule_id,subject_code,subject_color) VALUES(?,?,?)",
+                (schedule_id, row["subject_code"], row["subject_color"]),
+            )
+            counts["student_schedule_subjects"]["inserted" if db.total_changes > before else "skipped"] += 1
+
+        for row in payload["student_schedule_meetings"]:
+            schedule_id = schedule_ids[(row["student_id"], row["academic_year"], row["semester"])]
+            exists = db.execute(
+                "SELECT 1 FROM student_schedule_meetings WHERE schedule_id=? AND subject_code=? "
+                "AND day_of_week=? AND start_time=? AND end_time=? AND COALESCE(room,'')=? "
+                "AND class_type=? AND COALESCE(instructor,'')=?",
+                (schedule_id, row["subject_code"], row["day_of_week"],
+                 row["start_time"], row["end_time"], row["room"] or "",
+                 row["class_type"], row["instructor"] or ""),
+            ).fetchone()
+            if exists:
+                counts["student_schedule_meetings"]["skipped"] += 1
+            else:
+                db.execute(
+                    "INSERT INTO student_schedule_meetings"
+                    "(schedule_id,subject_code,day_of_week,start_time,end_time,class_type,"
+                    "instructor,room,subject_color) VALUES(?,?,?,?,?,?,?,?,?)",
+                    (schedule_id, row["subject_code"], row["day_of_week"],
+                     row["start_time"], row["end_time"], row["class_type"],
+                     row["instructor"], row["room"], row["subject_color"]),
+                )
+                counts["student_schedule_meetings"]["inserted"] += 1
+    return counts
+
+
 def initialize_deployment(app):
     """Back up, initialize schema, and run explicitly enabled safe provisioning."""
     database_path = app.config["DATABASE_PATH"]
@@ -377,10 +545,12 @@ def initialize_deployment(app):
         raise RuntimeError("Database backup failed; initialization was aborted.") from exc
     subjects = []
     prepared_demo_enrollments = None
+    prepared_demo_calendar = None
     if curriculum_enabled or demo_data_enabled:
         subjects = _load_curriculum()
     if demo_data_enabled:
         prepared_demo_enrollments = _load_demo_enrollments(subjects)
+        prepared_demo_calendar = _load_demo_calendar()
 
     with app.app_context():
         db = get_db()
@@ -397,6 +567,7 @@ def initialize_deployment(app):
             "prerequisites": {"inserted": 0, "skipped": 0, "rejected": 0},
             "demo_accounts": {"inserted": 0, "skipped": 0, "rejected": 0},
             "demo_student_profiles": {"inserted": 0, "skipped": 0, "rejected": 0},
+            "demo_calendar": {},
             "demo_enrollments": {
                 "inserted": 0,
                 "skipped": 0,
@@ -415,9 +586,10 @@ def initialize_deployment(app):
             summary["demo_student_profiles"] = account_summary["profiles"]
         if demo_data_enabled:
             summary["demo_enrollments"] = _insert_missing_demo_enrollments(
-                db,
-                subjects,
-                prepared_demo_enrollments,
+                db, subjects, prepared_demo_enrollments,
+            )
+            summary["demo_calendar"] = _insert_missing_demo_calendar(
+                db, prepared_demo_calendar,
             )
 
         summary["database_integrity"] = _verify_integrity(db)
