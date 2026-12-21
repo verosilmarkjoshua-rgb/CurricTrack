@@ -13,8 +13,15 @@ class AdvisingRepository:
         ).fetchall()
 
     def list_enrollments(self, student_id):
+        columns={row[1] for row in self.db.execute("PRAGMA table_info(enrollments)").fetchall()}
+        if "imported_at" in columns:
+            order="ORDER BY datetime(imported_at) DESC"+(", id DESC" if "id" in columns else "")
+        elif "id" in columns:
+            order="ORDER BY id DESC"
+        else:
+            order=""
         return self.db.execute(
-            "SELECT * FROM enrollments WHERE student_id=?", (student_id,)
+            "SELECT * FROM enrollments WHERE student_id=? "+order, (student_id,)
         ).fetchall()
 
     def get_student_year(self, student_id):
