@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block title %}Academic scheduling{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <p class="eyebrow">ACADEMIC SCHEDULING</p>
+  <h1>Recurring weekly master schedule</h1>
+  <p>Manage independent sections and recurring schedules for each academic term.</p>
+</div>
+
+<form class="toolbar" method="get">
+  <label>Academic term
+    <select name="term_id" onchange="this.form.submit()">
+      {% for term in terms %}<option value="{{ term.id }}" {% if selected_term and term.id == selected_term.id %}selected{% endif %}>{{ term.academic_year }} · {{ term.semester }}</option>{% endfor %}
+    </select>
+  </label>
+</form>
+
+{% if current_user.role == 'chair' %}
+<details class="panel" open>
+  <summary><strong>Create academic term</strong></summary>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="action" value="create_term">
+    <label>Academic year<input name="academic_year" placeholder="2026-2027" required></label>
+    <label>Semester<select name="semester"><option>First Semester</option><option>Second Semester</option><option>Summer</option></select></label>
+    <label>Start date<input name="start_date" type="date" required></label>
+    <label>End date<input name="end_date" type="date" required></label>
+    <label>Status<select name="status"><option>active</option><option>draft</option><option>archived</option></select></label>
+    <button class="btn" type="submit">Create term</button>
+  </form>
+</details>
+<details class="panel">
+  <summary><strong>Edit or archive an academic term</strong></summary>
+  {% for term in terms %}
+  <form method="post" class="form-grid">
+    <input type="hidden" name="action" value="update_term">
+    <input type="hidden" name="term_id" value="{{ term.id }}">
+    <label>Academic year<input name="academic_year" value="{{ term.academic_year }}" required></label>
+    <label>Semester<select name="semester">{% for semester in ('First Semester','Second Semester','Summer') %}<option {% if semester==term.semester %}selected{% endif %}>{{ semester }}</option>{% endfor %}</select></label>
+    <label>Start date<input name="start_date" type="date" value="{{ term.start_date }}" required></label>
+    <label>End date<input name="end_date" type="date" value="{{ term.end_date }}" required></label>
+    <label>Status<select name="status">{% for status in ('active','draft','archived') %}<option {% if status==term.status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+    <button class="btn btn-ghost" type="submit">Save term</button>
+  </form>
+  {% endfor %}
+</details>
+{% endif %}
+
+{% if selected_term %}
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">SUBJECT OFFERINGS</p><h2>{{ selected_term.academic_year }} · {{ selected_term.semester }}</h2></div></div>
+  {% if current_user.role == 'chair' %}
+  <form method="post" class="toolbar">
+    <input type="hidden" name="action" value="create_offering">
+    <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+    <label>Subject<select name="subject_code">{% for subject in subjects %}<option value="{{ subject.subject_code }}">{{ subject.subject_code }} · {{ subject.title }} ({{ subject.units|round(1) }} units)</option>{% endfor %}</select></label>
+    <label>Calendar color<input name="color" type="color" value="#168bff"></label>
+    <button class="btn btn-small" type="submit">Add subject offering</button>
+  </form>
+  {% endif %}
+
+  {% for offering in offerings %}
+  <article class="section-offering">
+    <div class="panel-heading">
+      <div><h3>{{ offering.subject_code }} · {{ offering.title }}</h3><small class="muted">{{ offering.units|round(1) }} units · {{ offering.year_level }} year</small></div>
+      <span class="pill pill-gray">{{ offering.status|title }} offering</span>
+    </div>
+    {% if current_user.role == 'chair' %}
+    <form method="post" class="toolbar section-create-form">
+      <input type="hidden" name="action" value="create_section">
+      <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+      <input type="hidden" name="offering_id" value="{{ offering.id }}">
+      <label>New section code<input name="section_code" placeholder="A, B, IT-1A" required></label>
+      <button class="btn btn-small" type="submit">Create section</button>
+    </form>
+    {% endif %}
+    {% for section in sections if section.offering_id == offering.id %}
+    {% set hours=section_status[section.id] %}
+    <div class="section-row">
+      <div class="section-summary">
+        <b>Section {{ section.section_code }}</b>
+        <span>{{ (hours.required_minutes / 60)|round(2) }}h required · {{ (hours.scheduled_minutes / 60)|round(2) }}h scheduled · {{ (hours.remaining_minutes / 60)|round(2) }}h remaining</span>
+        <span class="pill {% if section.status=='published' %}pill-green{% else %}pill-gray{% endif %}">
+          {{ section.status|title }} · {% if hours.excess_minutes %}Over limit{% elif hours.complete %}Complete{% else %}Incomplete{% endif %}
+        </span>
+        <small class="muted">Assigned students: {% for assigned_student in section_students[section.id] %}{{ assigned_student.student_id }} · {{ assigned_student.full_name }}{% if not loop.last %}, {% endif %}{% else %}None{% endfor %}</small>
+      </div>
+      {% if current_user.role == 'chair' %}
+      <details class="meeting-edit"><summary>Edit section</summary>
+        <form method="post">
+          <input type="hidden" name="action" value="update_section">
+          <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+          <input type="hidden" name="section_id" value="{{ section.id }}">
+          <label>Section code<input name="section_code" value="{{ section.section_code }}" required></label>
+          <label>Status<select name="status">{% for status in ('draft','published','archived') %}<option value="{{ status }}" {% if status==section.status %}selected{% endif %}>{{ status|title }}</option>{% endfor %}</select></label>
+          <button class="btn btn-small" type="submit">Save section</button>
+        </form>
+      </details>
+      <form method="post" class="inline-form">
+        <input type="hidden" name="action" value="publish_section">
+        <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+        <input type="hidden" name="section_id" value="{{ section.id }}">
+        <button class="btn btn-small" type="submit">Publish section</button>
+      </form>
+      <form method="post" class="inline-form" onsubmit="return confirm('Delete this section and its meetings? Sections with assigned students cannot be deleted.')">
+        <input type="hidden" name="action" value="delete_section">
+        <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+        <input type="hidden" name="section_id" value="{{ section.id }}">
+        <button class="link-button" type="submit">Delete</button>
+      </form>
+      {% endif %}
+    </div>
+    {% else %}<p class="empty">No sections created for this subject yet.</p>{% endfor %}
+  </article>
+  {% else %}<p class="empty">No subjects offered in this term.</p>{% endfor %}
+</section>
+
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">WEEKLY CLASS MEETINGS</p><h2>{{ selected_term.start_date }} to {{ selected_term.end_date }}</h2></div><span class="muted">{{ week_start }} – {{ week_end }}</span></div>
+  {% if current_user.role == 'chair' %}
+  <details open><summary><strong>Add recurring meeting</strong></summary>
+    <form method="post" class="form-grid">
+      <input type="hidden" name="action" value="create_meeting">
+      <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+      <label>Section<select name="section_id" required>{% for section in sections %}<option value="{{ section.id }}">{{ section.subject_code }} · Section {{ section.section_code }}</option>{% endfor %}</select></label>
+      <label>Day<select name="day_of_week">{% for day in weekdays %}<option>{{ day }}</option>{% endfor %}</select></label>
+      <label>Start time<input name="start_time" type="time" required></label>
+      <label>End time<input name="end_time" type="time" required></label>
+      <label>Room or location<input name="room" placeholder="Room 301"></label>
+      <button class="btn" type="submit" {% if not sections %}disabled{% endif %}>Add meeting</button>
+    </form>
+  </details>
+  {% endif %}
+  <div class="schedule-grid">
+    {% for day in weekdays %}
+    <section class="schedule-day"><h3>{{ day }}</h3>
+      {% for meeting in meetings if meeting.day_of_week == day %}
+      <article class="schedule-event" style="border-left-color:{{ meeting.color }};background:{{ meeting.color }}18">
+        <b>{{ meeting.subject_code }} · {{ meeting.section_code }}</b><span>{{ meeting.title }}</span>
+        <small>{{ meeting.start_time }}–{{ meeting.end_time }}</small><small>{{ meeting.room or 'Location TBD' }}</small>
+        {% if current_user.role == 'chair' %}
+        <details class="meeting-edit"><summary>Edit</summary>
+          <form method="post">
+            <input type="hidden" name="action" value="update_meeting">
+            <input type="hidden" name="term_id" value="{{ selected_term.id }}">
+            <input type="hidden" name="meeting_id" value="{{ meeting.id }}">
+            <select name="day_of_week">{% for weekday in weekdays %}<option {% if weekday==meeting.day_of_week %}selected{% endif %}>{{ weekday }}</option>{% endfor %}</select>
+            <input name="start_time" type="time" value="{{ meeting.start_time }}" required>
+            <input name="end_time" type="time" value="{{ meeting.end_time }}" required>
+            <input name="room" value="{{ meeting.room }}" placeholder="Room">
+            <button class="link-button" type="submit">Save</button>
+          </form>
+        </details>
+        <form method="post" class="meeting-delete" onsubmit="return confirm('Delete this recurring meeting?')">
+          <input type="hidden" name="action" value="delete_meeting"><input type="hidden" name="term_id" value="{{ selected_term.id }}"><input type="hidden" name="meeting_id" value="{{ meeting.id }}">
+          <button class="link-button" type="submit">Delete</button>
+        </form>
+        {% endif %}
+      </article>
+      {% else %}<p class="muted">No meetings</p>{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% else %}<section class="panel"><p class="empty">Create an academic term to begin scheduling.</p></section>{% endif %}
+{% endblock %}
