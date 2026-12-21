@@ -1,0 +1,5513 @@
+{
+  "terms": [
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "start_date": "2027-01-11",
+      "end_date": "2027-05-11",
+      "status": "active"
+    }
+  ],
+  "offerings": [
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "color": "#168bff",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "color": "#3c87d3",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "color": "#3abb65",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "color": "#d6719c",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC205",
+      "color": "#9a912d",
+      "status": "archived"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "color": "#168bff",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "color": "#3abb65",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "color": "#d6719c",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "color": "#b85ba3",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "color": "#4a9a72",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "color": "#d2a12d",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "color": "#168bff",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "color": "#3abb65",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "color": "#d6719c",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "color": "#9a912d",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "color": "#7a63d8",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "color": "#dc7a31",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "color": "#168aab",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "color": "#b85ba3",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "color": "#4a9a72",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "color": "#d2a12d",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "color": "#168bff",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "color": "#3abb65",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "color": "#d6719c",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "color": "#9a912d",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "color": "#7a63d8",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "color": "#dc7a31",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "color": "#168aab",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "color": "#b85ba3",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "color": "#4a9a72",
+      "status": "published"
+    }
+  ],
+  "sections": [
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "C",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "A",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "B",
+      "status": "published"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "C",
+      "status": "published"
+    }
+  ],
+  "meetings": [
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC101",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-101"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-201"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-202"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-204"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC103",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-103"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC104",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-104"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-105"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-301"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-302"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-303"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-304"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-305"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-401"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-404"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-405"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-501"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-502"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-503"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC504",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-504"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC505",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-505"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-604"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-605"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-701"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-702"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-703"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-704"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-705"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC804",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-804"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "A",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "A",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "A",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "room": "Room A-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "B",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "B",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "B",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room B-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "C",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "C",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-805"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC805",
+      "section_code": "C",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "room": "Room C-805"
+    }
+  ],
+  "section_assignments": [
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "A",
+      "student_id": "26-LN-0001"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "section_code": "B",
+      "student_id": "26-LN-0002"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "B",
+      "student_id": "26-LN-0001"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "section_code": "C",
+      "student_id": "26-LN-0002"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "section_code": "C",
+      "student_id": "26-LN-0001"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "section_code": "A",
+      "student_id": "26-LN-0002"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "student_id": "26-LN-0004"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "A",
+      "student_id": "26-LN-0007"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "B",
+      "student_id": "26-LN-0005"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "section_code": "C",
+      "student_id": "26-LN-0003"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "A",
+      "student_id": "26-LN-0003"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "B",
+      "student_id": "26-LN-0004"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "section_code": "C",
+      "student_id": "26-LN-0005"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "B",
+      "student_id": "26-LN-0003"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "section_code": "C",
+      "student_id": "26-LN-0004"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "section_code": "C",
+      "student_id": "26-LN-0009"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "section_code": "A",
+      "student_id": "26-LN-0005"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "B",
+      "student_id": "26-LN-0007"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "section_code": "C",
+      "student_id": "26-LN-0006"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "section_code": "C",
+      "student_id": "26-LN-0007"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "student_id": "26-LN-0006"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "section_code": "A",
+      "student_id": "26-LN-0009"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "section_code": "B",
+      "student_id": "26-LN-0006"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "A",
+      "student_id": "26-LN-0010"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "section_code": "B",
+      "student_id": "26-LN-0008"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "B",
+      "student_id": "26-LN-0010"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "section_code": "C",
+      "student_id": "26-LN-0008"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "A",
+      "student_id": "26-LN-0008"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "B",
+      "student_id": "26-LN-0009"
+    },
+    {
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "section_code": "C",
+      "student_id": "26-LN-0010"
+    }
+  ],
+  "student_schedules": [
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "status": "draft"
+    }
+  ],
+  "student_schedule_subjects": [
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "subject_color": "#05c21b"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "subject_color": "#ff1472"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "subject_color": "#e4ff14"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC205",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "subject_color": "#adff14"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "subject_color": "#14ffc4"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "subject_color": "#ff14eb"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "subject_color": "#ff6714"
+    }
+  ],
+  "student_schedule_meetings": [
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "Instructor JDB",
+      "room": "Room A-201",
+      "subject_color": "#05c21b"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "Instructor JDB",
+      "room": "Room A-201",
+      "subject_color": "#05c21b"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "Instructor JDB",
+      "room": "Room A-201",
+      "subject_color": "#05c21b"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:30",
+      "class_type": "LEC",
+      "instructor": "Instructor AVC",
+      "room": "Room B-202",
+      "subject_color": "#ff1472"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "Instructor MV",
+      "room": "Room C-204",
+      "subject_color": "#e4ff14"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "Instructor MV",
+      "room": "Room C-204",
+      "subject_color": "#e4ff14"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "Instructor MV",
+      "room": "Room C-204",
+      "subject_color": "#e4ff14"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-201",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-201",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC201",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-201",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-202",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-202",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-202",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-105",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-105",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC105",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-105",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC302",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-302",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC301",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-301",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC501",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-501",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Monday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "Instructor JDB",
+      "room": "Room B-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-702",
+      "subject_color": "#adff14"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-702",
+      "subject_color": "#adff14"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-702",
+      "subject_color": "#adff14"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-401",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-401",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC401",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-401",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-503",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-701",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-702",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-702",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC702",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-702",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC303",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-303",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-404",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-404",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC404",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-404",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-604",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-604",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC604",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-604",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-502",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-502",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC502",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-502",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Friday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-703",
+      "subject_color": "#14ffc4"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Monday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-703",
+      "subject_color": "#14ffc4"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Wednesday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room A-703",
+      "subject_color": "#14ffc4"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Thursday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Friday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Monday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC703",
+      "day_of_week": "Wednesday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room C-703",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0002",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC204",
+      "day_of_week": "Thursday",
+      "start_time": "10:00",
+      "end_time": "11:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 111",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Thursday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 121",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Friday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 121",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0003",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Monday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 121",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Thursday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 130",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Friday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 130",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC304",
+      "day_of_week": "Monday",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 130",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "day_of_week": "Friday",
+      "start_time": "12:00",
+      "end_time": "13:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 131",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "day_of_week": "Monday",
+      "start_time": "12:00",
+      "end_time": "13:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 131",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0004",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC305",
+      "day_of_week": "Tuesday",
+      "start_time": "12:00",
+      "end_time": "13:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 131",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "day_of_week": "Monday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 141",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "day_of_week": "Tuesday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 141",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0005",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC405",
+      "day_of_week": "Wednesday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 141",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "day_of_week": "Monday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 100",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "day_of_week": "Tuesday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 100",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0006",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC605",
+      "day_of_week": "Wednesday",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 100",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Wednesday",
+      "start_time": "15:00",
+      "end_time": "16:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 111",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Thursday",
+      "start_time": "15:00",
+      "end_time": "16:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 111",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0007",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC503",
+      "day_of_week": "Friday",
+      "start_time": "15:00",
+      "end_time": "16:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 111",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC704",
+      "day_of_week": "Thursday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 121",
+      "subject_color": "#ff14eb"
+    },
+    {
+      "student_id": "26-LN-0009",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "day_of_week": "Thursday",
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 130",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "day_of_week": "Friday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 140",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0010",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC705",
+      "day_of_week": "Monday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room 140",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC205",
+      "day_of_week": "Monday",
+      "start_time": "13:30",
+      "end_time": "15:00",
+      "class_type": "LEC",
+      "instructor": "Instructor HDG",
+      "room": "Room 205",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC205",
+      "day_of_week": "Wednesday",
+      "start_time": "13:30",
+      "end_time": "15:00",
+      "class_type": "LEC",
+      "instructor": "Instructor HDG",
+      "room": "Room 205",
+      "subject_color": "#168bff"
+    },
+    {
+      "student_id": "26-LN-0001",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC202",
+      "day_of_week": "Tuesday",
+      "start_time": "09:00",
+      "end_time": "10:30",
+      "class_type": "LEC",
+      "instructor": "Instructor AVC",
+      "room": "Room B-202",
+      "subject_color": "#ff1472"
+    },
+    {
+      "student_id": "26-LN-0008",
+      "academic_year": "2026-2027",
+      "semester": "First Semester",
+      "subject_code": "LN01_CC701",
+      "day_of_week": "Saturday",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "class_type": "LEC",
+      "instructor": "",
+      "room": "Room B-701",
+      "subject_color": "#168bff"
+    }
+  ]
+}
