@@ -1,6 +1,6 @@
-import csv, io, json, os
+import csv, io, json, os, sqlite3
 from functools import wraps
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify, abort, make_response, send_file
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
@@ -12,6 +12,7 @@ from models.domain import is_passing_grade
 from services.advising import AdvisingService
 from services.advising_pdf import build_advising_pdf
 from services.holidays import get_ph_holidays, HolidayServiceError
+from services.scheduling import SchedulingService, WEEKDAYS
 
 
 def create_app(test_config=None):
@@ -37,6 +38,32 @@ def create_app(test_config=None):
         except ValueError:
             return str(value)
         return f"{parsed.strftime('%B')} {parsed.day}, {parsed.year}"
+
+    @app.template_filter("subject_color")
+    def subject_color(value):
+        palette=('#168bff','#10a8a1','#d6719c','#7a63d8','#dc7a31','#4a9a72')
+        code=str(value or '')
+        index=sum(ord(character) for character in code) % len(palette)
+        return palette[index]
+
+    @app.template_filter("time_minutes")
+    def time_minutes(value):
+        try:
+            hour, minute=(int(part) for part in str(value).strip().split(':'))
+            return hour*60+minute
+        except (TypeError,ValueError):
+            return 420
+
+    @app.template_filter("meeting_top")
+    def meeting_top(value):
+        minutes=time_minutes(value)
+        return max(0,(minutes-420)*1.0)
+
+    @app.template_filter("meeting_height")
+    def meeting_height(meeting):
+        start=time_minutes(meeting["start_time"])
+        end=time_minutes(meeting["end_time"])
+        return max(30,(end-start)*1.0)
 
     def current_user():
         if not session.get("user_id"): return None
@@ -118,7 +145,16 @@ def create_app(test_config=None):
             return render_template('student_dashboard.html', result=result, load=load, student_id=sid)
         counts={"students":db.execute('SELECT COUNT(*) FROM students').fetchone()[0],"subjects":db.execute('SELECT COUNT(*) FROM subjects').fetchone()[0],
                 "enrollments":db.execute('SELECT COUNT(*) FROM enrollments').fetchone()[0],"users":db.execute('SELECT COUNT(*) FROM users').fetchone()[0]}
-        recent=db.execute("SELECT student_id,subject_code,status,grade,term FROM enrollments ORDER BY id DESC LIMIT 8").fetchall()
+        page=max(request.args.get('page',1,type=int),1)
+        per_page=10
+        recent_total=db.execute('SELECT COUNT(*) FROM enrollments').fetchone()[0]
+        recent_pages=max(1,(recent_total+per_page-1)//per_page)
+        page=min(page,recent_pages)
+        recent=db.execute(
+            "SELECT id,student_id,subject_code,status,grade,term,imported_at FROM enrollments "
+            "ORDER BY datetime(imported_at) DESC, id DESC LIMIT ? OFFSET ?",
+            (per_page,(page-1)*per_page)
+        ).fetchall()
         subjects=AdvisingService().get_subjects()
         curriculum_terms=[]
         for subject in subjects:
@@ -131,17 +167,54 @@ def create_app(test_config=None):
                 group={'year_level':year,'semester':semester,'label':f'{year_name} Year · {semester_name}','subjects':[],'units':0}
                 curriculum_terms.append(group)
             group['subjects'].append(subject); group['units']+=float(subject.get('units') or 0)
+        curriculum_years=sorted(
+            {int(term['year_level']) for term in curriculum_terms}
+            | (set(range(1,5)) if subjects else set())
+        )
         if user['role']=='chair':
             counts['it_subjects']=sum(1 for item in subjects if (item.get('description') or '').lower()=='it')
             counts['gened_subjects']=sum(1 for item in subjects if 'general' in (item.get('description') or '').lower() or 'gen ed' in (item.get('description') or '').lower())
-            return render_template('chair_dashboard.html',counts=counts,recent=recent,curriculum_terms=curriculum_terms)
-        student_rows=db.execute('SELECT student_id,full_name,program,year_level FROM students ORDER BY full_name LIMIT 10').fetchall()
+            return render_template('chair_dashboard.html',counts=counts,recent=recent,curriculum_terms=curriculum_terms,
+                                   curriculum_years=curriculum_years,recent_page=page,recent_pages=recent_pages,recent_total=recent_total)
+        student_page=max(request.args.get('student_page',1,type=int),1)
+        student_total=db.execute('SELECT COUNT(*) FROM students').fetchone()[0]
+        student_pages=max(1,(student_total+per_page-1)//per_page)
+        student_page=min(student_page,student_pages)
+        student_rows=db.execute(
+            "SELECT s.student_id,s.full_name,s.program,s.year_level "
+            "FROM students s LEFT JOIN users u ON u.id=s.user_id "
+            "ORDER BY datetime(u.created_at) DESC, s.full_name COLLATE NOCASE ASC "
+            "LIMIT ? OFFSET ?",(per_page,(student_page-1)*per_page)
+        ).fetchall()
         student_summaries=[]
         service=AdvisingService()
         for student in student_rows:
             progress=service.evaluate(student['student_id'])
             student_summaries.append({'student':student,'completed':len(progress['completed']),'total':len(subjects),'eligible':len(progress['eligible'])})
-        return render_template('adviser_dashboard.html',counts=counts,recent=recent,student_summaries=student_summaries)
+        return render_template('adviser_dashboard.html',counts=counts,recent=recent,student_summaries=student_summaries,
+                               student_page=student_page,student_pages=student_pages,student_total=student_total,
+                               recent_page=page,recent_pages=recent_pages,recent_total=recent_total)
+
+    @app.get('/api/dashboard/grade-records')
+    @roles_required('chair')
+    def api_dashboard_grade_records():
+        db=get_db()
+        per_page=10
+        total=db.execute('SELECT COUNT(*) FROM enrollments').fetchone()[0]
+        total_pages=max(1,(total+per_page-1)//per_page)
+        page=max(request.args.get('page',1,type=int),1)
+        page=min(page,total_pages)
+        rows=db.execute(
+            "SELECT student_id,subject_code,status,grade,term,imported_at FROM enrollments "
+            "ORDER BY datetime(imported_at) DESC, id DESC LIMIT ? OFFSET ?",
+            (per_page,(page-1)*per_page)
+        ).fetchall()
+        return jsonify(
+            records=[dict(row) for row in rows],
+            page=page,
+            total_pages=total_pages,
+            total_records=total,
+        )
 
     @app.get('/students')
     @roles_required('adviser','chair')
@@ -150,6 +223,8 @@ def create_app(test_config=None):
         search=request.args.get('search','').strip()
         selected_program=request.args.get('program','')
         selected_year=request.args.get('year_level','')
+        page=max(request.args.get('page',1,type=int),1)
+        per_page=10
         programs=[row['program'] for row in db.execute(
             "SELECT DISTINCT program FROM students WHERE TRIM(program)<>'' ORDER BY program COLLATE NOCASE"
         ).fetchall()]
@@ -166,18 +241,23 @@ def create_app(test_config=None):
         if selected_year:
             conditions.append('year_level=?')
             params.append(int(selected_year))
+        if search:
+            conditions.append('(student_id LIKE ? OR full_name LIKE ?)')
+            like=f'%{search}%'
+            params.extend([like,like])
         query='SELECT student_id,full_name,program,year_level FROM students'
         if conditions:
             query+=' WHERE '+' AND '.join(conditions)
-        rows=db.execute(query+' ORDER BY full_name',params).fetchall()
-        if search:
-            search_key=search.casefold()
-            rows=[row for row in rows
-                  if search_key in row['student_id'].casefold()
-                  or search_key in row['full_name'].casefold()]
+        total=db.execute('SELECT COUNT(*) FROM students'+(query[query.find(' WHERE '):] if ' WHERE ' in query else ''),params).fetchone()[0]
+        total_pages=max(1,(total+per_page-1)//per_page)
+        page=min(page,total_pages)
+        rows=db.execute(query+' ORDER BY full_name COLLATE NOCASE, student_id LIMIT ? OFFSET ?',params+[per_page,(page-1)*per_page]).fetchall()
         return render_template(
             'students.html',
             students=rows,
+            student_total=total,
+            student_page=page,
+            student_pages=total_pages,
             search=search,
             programs=programs,
             selected_program=selected_program,
@@ -327,6 +407,532 @@ def create_app(test_config=None):
         result=run_pipeline(); flash(f"Pipeline {result['status']}: run #{result['run_id']}", 'success' if result['status']=='done' else 'danger')
         return redirect(url_for('pipeline_page'))
 
+    def _selected_week():
+        value=request.args.get('week','')
+        try:
+            start=datetime.strptime(value,'%Y-%m-%d').date()
+        except (TypeError,ValueError):
+            start=datetime.now().date()
+        return start-timedelta(days=start.weekday())
+
+    @app.route('/academic-scheduling', methods=['GET','POST'])
+    @app.route('/academic-schedule', methods=['GET','POST'])
+    @roles_required('adviser','chair')
+    def academic_scheduling():
+        if current_user()['role']=='chair':
+            return redirect(url_for('student_schedule_management'))
+        return redirect(url_for('students'))
+        db=get_db(); service=SchedulingService(db)
+        if request.method=='POST':
+            if current_user()['role']!='chair':
+                abort(403)
+            action=request.form.get('action','')
+            try:
+                if action=='create_term':
+                    service.create_term(
+                        request.form.get('academic_year','').strip(),
+                        request.form.get('semester','').strip(),
+                        request.form.get('start_date','').strip(),
+                        request.form.get('end_date','').strip(),
+                        current_user()['id'],
+                        request.form.get('status','active'),
+                    )
+                    flash('Academic term created.', 'success')
+                elif action=='update_term':
+                    service.update_term(
+                        int(request.form.get('term_id')),
+                        request.form.get('academic_year','').strip(),
+                        request.form.get('semester','').strip(),
+                        request.form.get('start_date','').strip(),
+                        request.form.get('end_date','').strip(),
+                        request.form.get('status','active'),
+                    )
+                    flash('Academic term updated.', 'success')
+                elif action=='create_offering':
+                    service.create_offering(
+                        int(request.form.get('term_id')),
+                        request.form.get('subject_code','').strip().upper(),
+                        request.form.get('color','#168bff').strip(),
+                        request.form.get('status','draft'),
+                    )
+                    flash('Subject offering created.', 'success')
+                elif action=='create_section':
+                    service.create_section(
+                        int(request.form.get('offering_id')),
+                        request.form.get('section_code',''),
+                    )
+                    flash('Class section created.', 'success')
+                elif action=='update_section':
+                    service.update_section(
+                        int(request.form.get('section_id')),
+                        request.form.get('section_code',''),
+                        request.form.get('status','draft'),
+                    )
+                    flash('Class section updated.', 'success')
+                elif action=='delete_section':
+                    service.delete_section(int(request.form.get('section_id')))
+                    flash('Class section deleted.', 'success')
+                elif action=='publish_section':
+                    service.publish_section(int(request.form.get('section_id')))
+                    flash('Class section published.', 'success')
+                elif action=='update_offering':
+                    offering_id=int(request.form.get('offering_id'))
+                    status=request.form.get('status','draft')
+                    db.execute(
+                        "UPDATE subject_offerings SET color=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                        (request.form.get('color','#168bff').strip(), offering_id),
+                    )
+                    if status=='published':
+                        service.publish_offering(offering_id)
+                    else:
+                        db.execute(
+                            "UPDATE subject_offerings SET color=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                            (request.form.get('color','#168bff').strip(), status, offering_id),
+                        )
+                        db.commit()
+                    flash('Subject offering updated.', 'success')
+                elif action=='publish_offering':
+                    service.publish_offering(int(request.form.get('offering_id')))
+                    flash('Subject offering published.', 'success')
+                elif action=='create_meeting':
+                    service.create_meeting(
+                        int(request.form.get('section_id')),
+                        request.form.get('day_of_week',''),
+                        request.form.get('start_time',''),
+                        request.form.get('end_time',''),
+                        request.form.get('room',''),
+                    )
+                    flash('Recurring meeting added.', 'success')
+                elif action=='update_meeting':
+                    service.update_meeting(
+                        int(request.form.get('meeting_id')),
+                        request.form.get('day_of_week',''),
+                        request.form.get('start_time',''),
+                        request.form.get('end_time',''),
+                        request.form.get('room',''),
+                    )
+                    flash('Recurring meeting updated.', 'success')
+                elif action=='delete_meeting':
+                    service.delete_meeting(int(request.form.get('meeting_id')))
+                    flash('Recurring meeting deleted.', 'success')
+            except (ValueError, sqlite3.IntegrityError) as exc:
+                flash(str(exc), 'danger')
+                db.rollback()
+        terms=service.repository.list_terms()
+        term_id=request.args.get('term_id',type=int)
+        if term_id is None and request.method=='POST':
+            term_id=request.form.get('term_id',type=int)
+        if term_id is None and terms:
+            term_id=int(terms[0]['id'])
+        selected_term=service.repository.get_term(term_id) if term_id else None
+        offerings=service.repository.list_offerings(term_id) if term_id else []
+        sections=service.repository.list_sections(term_id=term_id) if term_id else []
+        meetings=service.repository.list_meetings(term_id=term_id) if term_id else []
+        section_status={}
+        section_students={}
+        for section in sections:
+            section_status[section['id']]=service.section_hour_status(section['id'])
+            section_students[section['id']]=service.repository.list_section_students(section['id'])
+        subjects=db.execute(
+            "SELECT subject_code,title,units,year_level,semester,description "
+            "FROM subjects ORDER BY subject_code"
+        ).fetchall()
+        week_start=_selected_week()
+        week_end=week_start+timedelta(days=6)
+        return render_template('academic_scheduling.html',terms=terms,selected_term=selected_term,
+                               offerings=offerings,sections=sections,meetings=meetings,subjects=subjects,
+                               section_status=section_status,section_students=section_students,
+                               weekdays=WEEKDAYS,
+                               week_start=week_start,week_end=week_end)
+
+    @app.route('/student-schedule-management', methods=['GET','POST'])
+    @roles_required('chair')
+    def student_schedule_management():
+        db=get_db(); service=SchedulingService(db)
+        search=request.args.get('search','').strip()
+        student_id=request.args.get('student_id','').strip()
+        term_id=request.args.get('term_id',type=int)
+        terms=service.repository.list_terms()
+        if term_id is None and terms:
+            term_id=int(terms[0]['id'])
+        if request.method=='POST':
+            student_id=request.form.get('student_id','').strip()
+            term_id=int(request.form.get('term_id'))
+            section_ids=[int(value) for value in request.form.getlist('section_ids')]
+            try:
+                term=service.repository.get_term(term_id)
+                if not term:
+                    raise ValueError("Academic term not found")
+                schedule_id=service.ensure_student_schedule(
+                    student_id,term['academic_year'],term['semester'],current_user()['id']
+                )
+                action=request.form.get('action','save_draft')
+                if action=='create_meeting':
+                    service.create_student_meeting(
+                        schedule_id,
+                        request.form.get('subject_code','').strip().upper(),
+                        request.form.get('day_of_week',''),
+                        request.form.get('start_time',''),
+                        request.form.get('end_time',''),
+                        request.form.get('room',''),
+                        request.form.get('class_type','LEC'),
+                        request.form.get('instructor',''),
+                        request.form.get('subject_color','#168bff'),
+                    )
+                    flash('Meeting added to the student timetable.', 'success')
+                elif action=='update_meeting':
+                    service.update_student_meeting(
+                        int(request.form.get('meeting_id')),
+                        request.form.get('subject_code','').strip().upper(),
+                        request.form.get('day_of_week',''),
+                        request.form.get('start_time',''),
+                        request.form.get('end_time',''),
+                        request.form.get('room',''),
+                        request.form.get('class_type','LEC'),
+                        request.form.get('instructor',''),
+                        request.form.get('subject_color'),
+                    )
+                    flash('Meeting updated.', 'success')
+                elif action=='delete_meeting':
+                    service.delete_student_meeting(int(request.form.get('meeting_id')))
+                    flash('Meeting deleted.', 'success')
+                elif action=='update_subject_color':
+                    service.update_subject_color(
+                        schedule_id,
+                        request.form.get('subject_code','').strip().upper(),
+                        request.form.get('subject_color','#168bff'),
+                    )
+                    flash('Subject color updated.', 'success')
+                elif action=='publish':
+                    service.publish_student_schedule(schedule_id,term_id)
+                    flash('Student timetable published.', 'success')
+                else:
+                    service.save_student_schedule_draft(schedule_id)
+                    flash('Student timetable saved as draft.', 'success')
+            except (ValueError, sqlite3.IntegrityError) as exc:
+                db.rollback(); flash(str(exc),'danger')
+        students=db.execute(
+            "SELECT student_id,full_name,program,year_level FROM students "
+            "WHERE student_id LIKE ? OR full_name LIKE ? ORDER BY full_name",
+            (f'%{search}%',f'%{search}%'),
+        ).fetchall() if search else db.execute(
+            "SELECT student_id,full_name,program,year_level FROM students ORDER BY full_name"
+        ).fetchall()
+        student=db.execute("SELECT * FROM students WHERE student_id=?",(student_id,)).fetchone() if student_id else None
+        eligible_subjects=[]
+        schedule=None
+        meetings=[]
+        hour_status={}
+        conflicts=[]
+        subject_colors={}
+        if student:
+            term=service.repository.get_term(term_id) if term_id else None
+            eligible_subjects=service.latest_eligible_subjects(student_id,term_id)
+            if term:
+                schedule_id=service.ensure_student_schedule(
+                    student_id,term['academic_year'],term['semester'],current_user()['id']
+                )
+                schedule=db.execute(
+                    "SELECT * FROM student_schedules WHERE id=?", (schedule_id,)
+                ).fetchone()
+                meetings=service.repository.list_student_schedule_meetings(schedule_id=schedule_id)
+                hour_status=service.student_schedule_hour_status(schedule_id)
+                conflicts=service.student_schedule_conflicts(schedule_id)
+                subject_colors=service.repository.list_schedule_subject_colors(schedule_id)
+        return render_template('student_schedule_management.html',terms=terms,term_id=term_id,
+                               students=students,student=student,search=search,
+                               eligible_subjects=eligible_subjects,schedule=schedule,
+                               meetings=meetings,hour_status=hour_status,
+                               conflicts=conflicts,subject_colors=subject_colors,
+                               weekdays=WEEKDAYS)
+
+    @app.post('/api/scheduling/assignments')
+    @roles_required('chair')
+    def api_schedule_assignment_create():
+        data=request.get_json(silent=True) or {}
+        try:
+            section_id=int(data.get('section_id'))
+            student_id=str(data.get('student_id','')).strip()
+            service=SchedulingService(get_db())
+            assignment_id=service.assign_student_to_section(student_id,section_id,current_user()['id'])
+            return jsonify(data={'id':assignment_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.delete('/api/scheduling/assignments')
+    @roles_required('chair')
+    def api_schedule_assignment_delete():
+        data=request.get_json(silent=True) or {}
+        try:
+            service=SchedulingService(get_db())
+            service.remove_section_assignment(str(data.get('student_id','')).strip(),int(data.get('section_id')))
+            return jsonify(data={'removed':True}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.post('/api/scheduling/student-meetings')
+    @roles_required('chair')
+    def api_create_student_meeting():
+        data=request.get_json(silent=True) or {}
+        try:
+            meeting_id=SchedulingService(get_db()).create_student_meeting(
+                int(data.get('schedule_id')),
+                str(data.get('subject_code','')).strip().upper(),
+                str(data.get('day_of_week','')),
+                str(data.get('start_time','')),
+                str(data.get('end_time','')),
+                str(data.get('room','')),
+                str(data.get('class_type','LEC')),
+                str(data.get('instructor','')),
+                str(data.get('subject_color','#168bff')),
+            )
+            return jsonify(data={'id':meeting_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.put('/api/scheduling/student-meetings/<int:meeting_id>')
+    @roles_required('chair')
+    def api_update_student_meeting(meeting_id):
+        data=request.get_json(silent=True) or {}
+        try:
+            SchedulingService(get_db()).update_student_meeting(
+                meeting_id,
+                str(data.get('subject_code','')).strip().upper(),
+                str(data.get('day_of_week','')),
+                str(data.get('start_time','')),
+                str(data.get('end_time','')),
+                str(data.get('room','')),
+                str(data.get('class_type','LEC')),
+                str(data.get('instructor','')),
+                data.get('subject_color'),
+            )
+            return jsonify(data={'id':meeting_id}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.delete('/api/scheduling/student-meetings/<int:meeting_id>')
+    @roles_required('chair')
+    def api_delete_student_meeting(meeting_id):
+        try:
+            SchedulingService(get_db()).delete_student_meeting(meeting_id)
+            return jsonify(data={'removed':True}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.get('/schedule')
+    @roles_required('student')
+    def student_schedule():
+        user=current_user(); student_id=user.get('student_id')
+        if not student_id:
+            flash('Your account is not linked to a student record.', 'warning')
+            return render_template('schedule_calendar.html',terms=[],term=None,meetings=[],
+                                   assignments=[],weekdays=WEEKDAYS,student=None)
+        db=get_db(); service=SchedulingService(db)
+        terms=service.repository.list_terms()
+        term_id=request.args.get('term_id',type=int)
+        if term_id is None:
+            term_id=int(terms[0]['id']) if terms else None
+        term=service.repository.get_term(term_id) if term_id else None
+        meetings=[]
+        schedule=None
+        assignments=[]
+        if term:
+            schedule=db.execute(
+                "SELECT * FROM student_schedules "
+                "WHERE student_id=? AND academic_year=? AND semester=? AND status='published'",
+                (student_id,term['academic_year'],term['semester']),
+            ).fetchone()
+            if schedule:
+                meetings=service.repository.list_student_schedule_meetings(
+                    schedule_id=schedule['id']
+                )
+                assignments=sorted(
+                    {row['subject_code']:dict(row) for row in meetings}.values(),
+                    key=lambda row:row['subject_code'],
+                )
+        student=db.execute("SELECT * FROM students WHERE student_id=?",(student_id,)).fetchone()
+        return render_template('schedule_calendar.html',terms=terms,term=term,meetings=meetings,
+                               assignments=assignments,weekdays=WEEKDAYS,student=student,
+                               schedule=schedule,read_only=True)
+
+    @app.get('/students/<student_id>/schedule')
+    @roles_required('adviser','chair')
+    def adviser_student_schedule(student_id):
+        db=get_db()
+        student=db.execute("SELECT * FROM students WHERE student_id=?",(student_id,)).fetchone()
+        if not student:
+            abort(404)
+        service=SchedulingService(db); terms=service.repository.list_terms()
+        term_id=request.args.get('term_id',type=int)
+        if term_id is None:
+            term_id=int(terms[0]['id']) if terms else None
+        term=service.repository.get_term(term_id) if term_id else None
+        meetings=[]
+        schedule=None
+        assignments=[]
+        conflicts=[]
+        if term:
+            schedule=db.execute(
+                "SELECT * FROM student_schedules "
+                "WHERE student_id=? AND academic_year=? AND semester=? AND status='published'",
+                (student_id,term['academic_year'],term['semester']),
+            ).fetchone()
+            if schedule:
+                meetings=service.repository.list_student_schedule_meetings(schedule_id=schedule['id'])
+                assignments=sorted(
+                    {row['subject_code']:dict(row) for row in meetings}.values(),
+                    key=lambda row:row['subject_code'],
+                )
+                conflicts=service.student_schedule_conflicts(schedule['id'])
+        return render_template('schedule_calendar.html',terms=terms,term=term,meetings=meetings,
+                               assignments=assignments,weekdays=WEEKDAYS,student=student,
+                               schedule=schedule,conflicts=conflicts,read_only=True)
+
+    @app.get('/api/scheduling/terms')
+    @roles_required('adviser','chair','student')
+    def api_scheduling_terms():
+        return jsonify(data=[dict(row) for row in SchedulingService(get_db()).repository.list_terms()])
+
+    @app.post('/api/scheduling/terms')
+    @roles_required('chair')
+    def api_scheduling_term_create():
+        data=request.get_json(silent=True) or {}
+        try:
+            term_id=SchedulingService(get_db()).create_term(
+                str(data.get('academic_year','')).strip(),
+                str(data.get('semester','')).strip(),
+                str(data.get('start_date','')).strip(),
+                str(data.get('end_date','')).strip(),
+                current_user()['id'],
+                str(data.get('status','active')),
+            )
+            return jsonify(data={'id':term_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.put('/api/scheduling/terms/<int:term_id>')
+    @roles_required('chair')
+    def api_scheduling_term_update(term_id):
+        data=request.get_json(silent=True) or {}
+        try:
+            SchedulingService(get_db()).update_term(
+                term_id,
+                data.get('academic_year'),
+                data.get('semester'),
+                data.get('start_date'),
+                data.get('end_date'),
+                data.get('status'),
+            )
+            return jsonify(data={'id':term_id}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.post('/api/scheduling/offerings')
+    @roles_required('chair')
+    def api_scheduling_offering_create():
+        data=request.get_json(silent=True) or {}
+        try:
+            offering_id=SchedulingService(get_db()).create_offering(
+                int(data.get('term_id')),
+                str(data.get('subject_code','')).strip().upper(),
+                str(data.get('color','#168bff')),
+                str(data.get('status','draft')),
+            )
+            return jsonify(data={'id':offering_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.post('/api/scheduling/sections')
+    @roles_required('chair')
+    def api_scheduling_section_create():
+        data=request.get_json(silent=True) or {}
+        try:
+            section_id=SchedulingService(get_db()).create_section(
+                int(data.get('offering_id')),
+                str(data.get('section_code','')),
+            )
+            return jsonify(data={'id':section_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.put('/api/scheduling/sections/<int:section_id>')
+    @roles_required('chair')
+    def api_scheduling_section_update(section_id):
+        data=request.get_json(silent=True) or {}
+        try:
+            SchedulingService(get_db()).update_section(
+                section_id,
+                str(data.get('section_code','')),
+                str(data.get('status','draft')),
+            )
+            return jsonify(data={'id':section_id}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.delete('/api/scheduling/sections/<int:section_id>')
+    @roles_required('chair')
+    def api_scheduling_section_delete(section_id):
+        try:
+            SchedulingService(get_db()).delete_section(section_id)
+            return jsonify(data={'removed':True}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.post('/api/scheduling/meetings')
+    @roles_required('chair')
+    def api_scheduling_meeting_create():
+        data=request.get_json(silent=True) or {}
+        try:
+            meeting_id=SchedulingService(get_db()).create_meeting(
+                int(data.get('section_id')),
+                str(data.get('day_of_week','')),
+                str(data.get('start_time','')),
+                str(data.get('end_time','')),
+                str(data.get('room','')),
+            )
+            return jsonify(data={'id':meeting_id}),201
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.put('/api/scheduling/meetings/<int:meeting_id>')
+    @roles_required('chair')
+    def api_scheduling_meeting_update(meeting_id):
+        data=request.get_json(silent=True) or {}
+        try:
+            SchedulingService(get_db()).update_meeting(
+                meeting_id,
+                str(data.get('day_of_week','')),
+                str(data.get('start_time','')),
+                str(data.get('end_time','')),
+                str(data.get('room','')),
+            )
+            return jsonify(data={'id':meeting_id}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
+    @app.delete('/api/scheduling/meetings/<int:meeting_id>')
+    @roles_required('chair')
+    def api_scheduling_meeting_delete(meeting_id):
+        try:
+            SchedulingService(get_db()).delete_meeting(meeting_id)
+            return jsonify(data={'removed':True}),200
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            get_db().rollback()
+            return jsonify(error=str(exc)),400
+
     @app.get('/calendar')
     @login_required
     def calendar():
@@ -340,6 +946,41 @@ def create_app(test_config=None):
 
     @app.get('/compare')
     def compare(): return render_template('compare.html')
+
+    @app.get('/api/scheduling/students/<student_id>/schedule')
+    @roles_required('student','adviser','chair')
+    def api_student_schedule(student_id):
+        user=current_user()
+        if user['role']=='student' and user.get('student_id')!=student_id:
+            return jsonify(error='You can only view your own schedule'),403
+        db=get_db()
+        if not db.execute('SELECT 1 FROM students WHERE student_id=?',(student_id,)).fetchone():
+            return jsonify(error='Student not found'),404
+        term_id=request.args.get('term_id',type=int)
+        service=SchedulingService(db)
+        term=service.repository.get_term(term_id) if term_id else None
+        schedule=None
+        meetings=[]
+        assignments=[]
+        if term:
+            schedule=db.execute(
+                "SELECT * FROM student_schedules "
+                "WHERE student_id=? AND academic_year=? AND semester=? AND status='published'",
+                (student_id,term['academic_year'],term['semester']),
+            ).fetchone()
+            if schedule:
+                meetings=[dict(row) for row in service.repository.list_student_schedule_meetings(
+                    schedule_id=schedule['id']
+                )]
+                assignments=sorted(
+                    {row['subject_code']:dict(row) for row in meetings}.values(),
+                    key=lambda row:row['subject_code'],
+                )
+        return jsonify(data={
+            'student_id':student_id,
+            'assignments':[dict(row) for row in assignments],
+            'meetings':meetings,
+        })
 
     # REST API: all write endpoints validate payloads and return a consistent JSON error shape.
     @app.get('/api/subjects')

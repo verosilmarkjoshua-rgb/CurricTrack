@@ -14,10 +14,52 @@
   <a class="action-card" href="{{ url_for('students') }}"><span>⌕</span><b>Review student records</b><small>Check academic progress and advising outcomes</small></a>
   <a class="action-card" href="{{ url_for('pipeline_page') }}"><span>⌁</span><b>Data pipeline</b><small>Review import processing and validation stages</small></a>
 </section>
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">CURRICULUM STRUCTURE</p><h2>Subjects by year and semester</h2></div><span class="muted">{{ counts.subjects }} subjects</span></div>
-{% for term in curriculum_terms %}<div class="term-block"><div class="panel-heading"><h3>{{ term.label }}</h3><span class="muted">{{ term.subjects|length }} subjects · {{ term.units|int }} units</span></div>
-<div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Category</th><th>Units</th><th>Prerequisite</th></tr></thead><tbody>
-{% for subject in term.subjects %}<tr><td><b>{{ subject.subject_code }}</b></td><td>{{ subject.title }}</td><td>{{ subject.description or 'Uncategorized' }}</td><td>{{ subject.units|int }}</td><td>{% if subject.prerequisites %}{{ subject.prerequisites|join(', ') }}{% else %}<span class="muted">None</span>{% endif %}</td></tr>{% endfor %}
-</tbody></table></div></div>{% else %}<p class="empty">No curriculum subjects have been added.</p>{% endfor %}</section>
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACADEMIC DATA</p><h2>Latest grade records</h2></div></div><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Subject</th><th>Status</th><th>Grade</th><th>Term</th></tr></thead><tbody>{% for r in recent %}<tr><td>{{ r.student_id }}</td><td>{{ r.subject_code }}</td><td>{{ r.status|title }}</td><td>{{ r.grade if r.grade is not none else '—' }}</td><td>{{ r.term or '—' }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No grade records imported yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel curriculum-structure">
+  <div class="panel-heading"><div><p class="eyebrow">CURRICULUM STRUCTURE</p><h2>Subjects by year and semester</h2></div><span class="muted">{{ counts.subjects }} subjects</span></div>
+  {% for year in curriculum_years %}
+  <section class="curriculum-year">
+    <h3>Year {{ year }}</h3>
+    <div class="curriculum-semester-grid">
+      {% for semester in (1, 2) %}
+      {% set semester_term = namespace(value=None) %}
+      {% for term in curriculum_terms %}{% if term.year_level == year and term.semester == semester %}{% set semester_term.value = term %}{% endif %}{% endfor %}
+      <article class="curriculum-semester-card">
+        <div class="panel-heading"><h4>Semester {{ semester }}</h4>
+          {% if semester_term.value %}<span class="muted">{{ semester_term.value.subjects|length }} subjects · {{ semester_term.value.units|int }} units</span>{% else %}<span class="muted">0 subjects</span>{% endif %}
+        </div>
+        {% if semester_term.value %}
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Category</th><th>Units</th><th>Prerequisite</th></tr></thead><tbody>
+        {% for subject in semester_term.value.subjects %}<tr><td><b>{{ subject.subject_code }}</b></td><td>{{ subject.title }}</td><td>{{ subject.description or 'Uncategorized' }}</td><td>{{ subject.units|int }}</td><td>{% if subject.prerequisites %}{{ subject.prerequisites|join(', ') }}{% else %}<span class="muted">None</span>{% endif %}</td></tr>{% endfor %}
+        </tbody></table></div>
+        {% else %}<p class="empty">No subjects assigned to this semester.</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% for term in curriculum_terms if term.year_level == year and term.semester == 3 %}
+    <article class="curriculum-semester-card curriculum-summer-card">
+      <div class="panel-heading"><h4>Summer</h4><span class="muted">{{ term.subjects|length }} subjects · {{ term.units|int }} units</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Category</th><th>Units</th><th>Prerequisite</th></tr></thead><tbody>
+      {% for subject in term.subjects %}<tr><td><b>{{ subject.subject_code }}</b></td><td>{{ subject.title }}</td><td>{{ subject.description or 'Uncategorized' }}</td><td>{{ subject.units|int }}</td><td>{% if subject.prerequisites %}{{ subject.prerequisites|join(', ') }}{% else %}<span class="muted">None</span>{% endif %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}<p class="empty">No curriculum subjects have been added.</p>{% endfor %}
+</section>
+<section class="panel" id="latest-grade-records" data-endpoint="{{ url_for('api_dashboard_grade_records') }}">
+  <div class="panel-heading"><div><p class="eyebrow">RECENT ACADEMIC DATA</p><h2>Latest grade records</h2></div></div>
+  <p class="grade-records-status" id="grade-records-status" role="status" aria-live="polite"></p>
+  <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Subject</th><th>Status</th><th>Grade</th><th>Term</th><th>Imported</th></tr></thead><tbody id="grade-records-body">
+  {% for r in recent %}<tr><td>{{ r.student_id }}</td><td>{{ r.subject_code }}</td><td>{{ r.status|title }}</td><td>{{ r.grade if r.grade is not none else '—' }}</td><td>{{ r.term or '—' }}</td><td>{{ r.imported_at or '—' }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No grade records imported yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if recent_total >= 10 %}
+  {% set page_start = ((recent_page - 1) // 10) * 10 + 1 %}
+  {% set page_end = [page_start + 9, recent_pages]|min %}
+  <nav class="pagination grade-records-pagination" id="grade-records-pagination" aria-label="Latest grade records pagination" data-total-pages="{{ recent_pages }}">
+    <button class="pagination-button" type="button" data-action="previous" {% if recent_page == 1 %}disabled{% endif %}>Previous</button>
+    {% for number in range(page_start, page_end + 1) %}<button class="pagination-button{% if number == recent_page %} is-active{% endif %}" type="button" data-page="{{ number }}" {% if number == recent_page %}aria-current="page"{% endif %}>{{ number }}</button>{% endfor %}
+    <button class="pagination-button" type="button" data-action="next" {% if recent_page == recent_pages %}disabled{% endif %}>Next</button>
+  </nav>
+  {% else %}<nav class="pagination grade-records-pagination" id="grade-records-pagination" aria-label="Latest grade records pagination" data-total-pages="{{ recent_pages }}" hidden></nav>{% endif %}
+</section>
 {% endblock %}

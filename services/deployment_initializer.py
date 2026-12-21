@@ -10,7 +10,13 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from models.database import SCHEMA, get_db
+from models.database import (
+    SCHEMA,
+    get_db,
+    migrate_scheduling_sections,
+    migrate_student_meeting_fields,
+    migrate_student_schedules,
+)
 from pipeline.stages import CleanStage, ProcessStage, ValidateStage
 from services.demo_accounts import STUDENTS, ensure_demo_accounts
 from services.demo_data import build_seed_enrollment_records
@@ -379,6 +385,9 @@ def initialize_deployment(app):
     with app.app_context():
         db = get_db()
         db.executescript(SCHEMA)
+        migrate_student_meeting_fields(db)
+        migrate_scheduling_sections(db)
+        migrate_student_schedules(db)
         db.commit()
         summary = {
             "database_path": str(database_path),
