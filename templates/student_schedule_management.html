@@ -124,7 +124,7 @@
 </section>
 
 <div class="schedule-management-layout">
-  <aside class="panel schedule-selection-panel">
+  <aside class="panel schedule-selection-panel" style="min-height: 720px !important; height: auto !important; max-height: none !important; overflow: visible !important;">
     <h2>Student and term</h2>
     <form method="get" id="student-search-form" autocomplete="off">
       <label>Search student
@@ -142,9 +142,9 @@
       </label>
     </form>
 
-    <div class="table-wrap" id="student-search-results" {% if not search %}hidden{% endif %}>
-      <table>
-        <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <div class="table-wrap" id="student-search-results" style="width: 100% !important; min-height: 360px !important; max-height: 520px !important; height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; box-sizing: border-box;" {% if not search %}hidden{% endif %}>
+      <table style="width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: fixed;">
+        <thead><tr><th style="width: 42%;">ID</th><th style="width: 58%;">Name</th></tr></thead>
         <tbody>
           {% if search %}
             {% for item in students %}
@@ -623,6 +623,202 @@
     .schedule-modal-fields { grid-template-columns: 1fr; }
     .schedule-modal-actions { flex-wrap: wrap; }
   }
+
+
+  /* Student picker: fit the ID and full name without horizontal scrolling. */
+  .schedule-management-layout {
+    /* Wider student picker and enough vertical room for search results. */
+    grid-template-columns: minmax(470px, 0.95fr) minmax(0, 1.75fr);
+    align-items: start;
+    column-gap: 22px;
+  }
+
+  .schedule-selection-panel {
+    min-width: 0;
+    width: 100%;
+    height: auto !important;
+    min-height: 650px;
+    max-height: none !important;
+    box-sizing: border-box;
+    padding: 26px;
+    overflow: visible !important;
+  }
+
+  .schedule-selection-panel #student-search-form,
+  .schedule-selection-panel #student-search-form label,
+  .schedule-selection-panel #student-search-input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #student-search-results,
+  #student-search-results.table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    max-height: 480px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    /* Do not reserve a blank gutter beside the table header. */
+    scrollbar-gutter: auto !important;
+  }
+
+  #student-search-results[hidden] {
+    display: none !important;
+  }
+
+  #student-search-results table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+  }
+
+  #student-search-results thead,
+  #student-search-results thead tr {
+    width: 100% !important;
+  }
+
+  #student-search-results thead th {
+    background: #001626 !important;
+    color: #ffffff !important;
+  }
+
+  #student-search-results th:first-child,
+  #student-search-results td:first-child {
+    width: 42%;
+  }
+
+  #student-search-results th:last-child,
+  #student-search-results td:last-child {
+    width: 58%;
+  }
+
+  #student-search-results th,
+  #student-search-results td {
+    box-sizing: border-box;
+    padding: 11px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+  }
+
+  #student-search-results td a {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .eligible-subject-panel {
+    min-width: 0;
+  }
+
+  @media (max-width: 1050px) {
+    .schedule-management-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .schedule-selection-panel {
+      min-height: 0;
+      height: auto !important;
+    }
+  }
+
+  @media (min-width: 1051px) and (max-width: 1250px) {
+    .schedule-management-layout {
+      grid-template-columns: minmax(420px, 1fr) minmax(0, 1.4fr);
+    }
+  }
+
+
+  /* Final layout correction: keep both panels and their contents inside the viewport. */
+  .schedule-management-layout {
+    display: grid !important;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.65fr) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: start !important;
+    box-sizing: border-box !important;
+  }
+
+  .schedule-management-layout > *,
+  .schedule-selection-panel,
+  .eligible-subject-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .schedule-selection-panel {
+    min-height: 480px !important;
+    height: auto !important;
+    padding: 22px !important;
+    overflow: visible !important;
+  }
+
+  .eligible-subject-panel {
+    overflow-x: hidden !important;
+    padding: 22px !important;
+  }
+
+  .eligible-subject-panel * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .eligible-subject-panel h1,
+  .eligible-subject-panel h2,
+  .eligible-subject-panel h3 {
+    font-size: clamp(1rem, 1.5vw, 1.45rem) !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .eligible-subject-panel p,
+  .eligible-subject-panel label,
+  .eligible-subject-panel span,
+  .eligible-subject-panel div {
+    overflow-wrap: anywhere;
+  }
+
+  .eligible-subject-panel input,
+  .eligible-subject-panel select,
+  .eligible-subject-panel button {
+    max-width: 100% !important;
+  }
+
+  #student-search-results {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  #student-search-results table {
+    width: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  @media (max-width: 900px) {
+    .schedule-management-layout {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .schedule-selection-panel {
+      min-height: 0 !important;
+    }
+  }
+
 </style>
 {% endif %}
 {% endblock %}
@@ -689,30 +885,89 @@
     }
   }
 
-  // Search automatically while typing; no student list is shown before a query.
+  // Live student search: update only the results area while typing.
+  let latestSearchId = 0;
   document.addEventListener('input', function (event) {
     if (!event.target.matches('#student-search-input')) return;
+
     clearTimeout(searchTimer);
     const input = event.target;
-    searchTimer = setTimeout(function () {
-      const form = document.getElementById('student-search-form');
-      if (!form) return;
-      const params = new URLSearchParams(new FormData(form));
-      const query = (params.get('search') || '').trim();
+
+    searchTimer = setTimeout(async function () {
+      const results = document.getElementById('student-search-results');
+      const hint = document.getElementById('student-search-hint');
+      const termSelect = document.getElementById('student-term-select');
+      if (!results) return;
+
+      const query = input.value.trim();
       if (!query) {
-        const results = document.getElementById('student-search-results');
-        const hint = document.getElementById('student-search-hint');
-        if (results) results.hidden = true;
+        results.hidden = true;
         if (hint) hint.hidden = false;
-        const url = new URL(window.location.href);
-        url.searchParams.delete('search');
-        url.searchParams.delete('student_id');
-        history.replaceState({}, '', url);
+        const tbody = results.querySelector('tbody');
+        if (tbody) tbody.innerHTML = '';
         return;
       }
-      params.delete('student_id');
-      softNavigate(form.action + '?' + params.toString(), null, true);
-    }, 300);
+
+      const requestId = ++latestSearchId;
+      results.hidden = false;
+      results.style.display = 'block';
+      results.style.minHeight = '180px';
+      results.style.height = 'auto';
+      results.innerHTML = '<div class="muted" style="padding:14px;">Searching students...</div>';
+      if (hint) hint.hidden = true;
+
+      const params = new URLSearchParams();
+      params.set('search', query);
+      if (termSelect && termSelect.value) params.set('term_id', termSelect.value);
+
+      try {
+        // Use the route path, not the form's potentially stale query string.
+        const response = await fetch(window.location.pathname + '?' + params.toString(), {
+          method: 'GET',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          credentials: 'same-origin'
+        });
+        if (!response.ok) throw new Error('Student search failed (' + response.status + ').');
+
+        const responseHtml = await response.text();
+        const parsed = new DOMParser().parseFromString(responseHtml, 'text/html');
+        const newResults = parsed.querySelector('#student-search-results');
+        if (!newResults) throw new Error('The server response did not contain the student results table.');
+
+        // Ignore responses for older search text.
+        if (requestId !== latestSearchId || input.value.trim() !== query) return;
+
+        const newTable = newResults.querySelector('table');
+        if (newTable) {
+          results.innerHTML = newTable.outerHTML;
+        } else {
+          results.innerHTML = '<div class="muted" style="padding:14px;">No matching students found.</div>';
+        }
+
+        const resultRows = results.querySelectorAll('tbody tr');
+        const hasStudent = Array.from(resultRows).some(function (row) {
+          return row.querySelector('a');
+        });
+
+        if (!hasStudent && !results.textContent.toLowerCase().includes('no students found')) {
+          const tbody = results.querySelector('tbody');
+          if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="2" class="empty" style="padding:16px;">No matching students found.</td></tr>';
+          } else {
+            results.innerHTML = '<p class="empty" style="padding:16px;">No matching students found.</p>';
+          }
+        }
+
+        results.hidden = false;
+        results.style.display = 'block';
+        if (hint) hint.hidden = true;
+      } catch (error) {
+        if (requestId !== latestSearchId) return;
+        console.error(error);
+        results.hidden = false;
+        results.innerHTML = '<p class="empty" style="padding:16px;">Unable to load results. Check your connection and try again.</p>';
+      }
+    }, 180);
   });
 
   // Changing the academic term updates the view automatically.
@@ -739,8 +994,6 @@
     if (!(form instanceof HTMLFormElement)) return;
     if (form.id === 'student-search-form') {
       event.preventDefault();
-      const params = new URLSearchParams(new FormData(form));
-      softNavigate(form.action + '?' + params.toString(), null, true);
       return;
     }
     if (form.method.toLowerCase() !== 'post') return;
