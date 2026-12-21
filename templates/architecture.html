@@ -26,6 +26,12 @@
       <span class="architecture-badge is-conditional">Triggered by upload</span>
     </article>
     <article class="architecture-status-card">
+      <span class="architecture-status-label">Scheduling</span>
+      <strong>Scheduling services and records implemented</strong>
+      <p>Terms, offerings, sections, recurring meetings, section assignments, and student-specific timetables are represented in the service and SQLite schema. The master-schedule route currently redirects instead of rendering its calendar.</p>
+      <span class="architecture-badge is-unverified">Route limitation</span>
+    </article>
+    <article class="architecture-status-card">
       <span class="architecture-status-label">Database</span>
       <strong>SQLite persistence configured</strong>
       <p>Application records use the SQLite schema declared in <code>models/database.py</code>.</p>
@@ -57,7 +63,7 @@
         <div class="architecture-node-grid three-nodes">
           <article class="architecture-node"><strong>Student</strong><span>Own dashboard and advising progress</span></article>
           <article class="architecture-node"><strong>Academic Adviser</strong><span>Student review and grade import</span></article>
-          <article class="architecture-node"><strong>Program Chair</strong><span>Pipeline controls and program oversight</span></article>
+          <article class="architecture-node"><strong>Program Chair</strong><span>Curriculum, scheduling management, and pipeline controls</span></article>
         </div>
       </section>
       <div class="architecture-map-connector"><span>Browser request · Flask session · role-based route checks</span><b aria-hidden="true">↓</b></div>
@@ -69,8 +75,8 @@
         </div>
         <div class="architecture-node-grid three-nodes">
           <article class="architecture-node"><strong>Jinja templates</strong><span>Shared layout and role-specific pages</span></article>
-          <article class="architecture-node"><strong>Academic workspace</strong><span>Curriculum, students, grades, pipeline, calendar</span></article>
-          <article class="architecture-node"><strong>Static assets</strong><span>Responsive CSS and curriculum search script</span></article>
+          <article class="architecture-node"><strong>Academic workspace</strong><span>Curriculum, grade import, term calendar, master scheduling, and student timetables</span></article>
+          <article class="architecture-node"><strong>Static assets</strong><span>Responsive CSS and client-side search/calendar interactions</span></article>
         </div>
       </section>
       <div class="architecture-map-connector"><span>Routes and request handling · <code>app.py</code></span><b aria-hidden="true">↓</b></div>
@@ -96,6 +102,7 @@
         <div class="architecture-node-grid">
           <article class="architecture-node"><strong>AdvisingService</strong><span>Progress, remaining subjects, eligibility, and active load</span></article>
           <article class="architecture-node"><strong>Grade import pipeline</strong><span>Ordered stages, record checks, run and stage logs</span></article>
+          <article class="architecture-node"><strong>SchedulingService</strong><span>Academic terms, subject offerings, class sections, recurring meetings, eligibility, conflicts, and student timetables</span></article>
           <article class="architecture-node"><strong>PDF service</strong><span>ReportLab academic-record document generation</span></article>
           <article class="architecture-node"><strong>Calendar service</strong><span>Holiday lookup through Nager.Date with a timeout and in-process cache</span></article>
           <article class="architecture-node"><strong>Demo account initializer</strong><span>Conditional, idempotent creation of missing demo accounts and profiles</span></article>
@@ -114,7 +121,8 @@
           <h3 id="layer-data-title">Data access</h3>
         </div>
         <div class="architecture-node-grid three-nodes">
-          <article class="architecture-node"><strong>AdvisingRepository</strong><span>Student, subject, prerequisite, and enrollment reads</span></article>
+          <article class="architecture-node"><strong>AdvisingRepository</strong><span>Student, subject, prerequisite, enrollment, and advising-sheet data</span></article>
+          <article class="architecture-node"><strong>SchedulingRepository</strong><span>Terms, offerings, sections, meetings, and student schedule retrieval</span></article>
           <article class="architecture-node"><strong>SQLite connection</strong><span>Shared <code>get_db()</code> helper and parameterized queries</span></article>
           <article class="architecture-node"><strong>Route and pipeline queries</strong><span>Some modules query SQLite directly as well as using the repository</span></article>
         </div>
@@ -130,6 +138,10 @@
           <code>users</code><code>students</code><code>subjects</code><code>prerequisites</code>
           <code>enrollments</code><code>eligibility_results</code><code>advising_sheets</code>
           <code>pipeline_runs</code><code>pipeline_stage_logs</code>
+          <code>academic_terms</code><code>subject_offerings</code><code>class_sections</code>
+          <code>class_meetings</code><code>student_section_assignments</code>
+          <code>student_schedule_assignments</code><code>student_schedules</code>
+          <code>student_schedule_subjects</code><code>student_schedule_meetings</code>
         </div>
       </section>
     </div>
@@ -150,7 +162,7 @@
         <ul>
           <li>Flask-rendered Jinja templates and shared navigation</li>
           <li>Student, Adviser, and Program Chair dashboards</li>
-          <li>Curriculum, student search, grade import, calendar, and pipeline pages</li>
+          <li>Curriculum, student search, grade import, term calendar, academic scheduling, and student timetable pages</li>
           <li>Responsive CSS and small client-side UI enhancements</li>
         </ul>
       </article>
@@ -162,6 +174,7 @@
           <li>Flask routes, login session, and role-based access checks</li>
           <li>Advising and prerequisite calculations</li>
           <li>Acquire → Validate → Clean → Process → Store → Serve pipeline</li>
+          <li>SchedulingService for term, offering, section, recurring-meeting, eligibility, conflict, and student-timetable rules</li>
           <li>ReportLab PDF generation, holiday integration, and optional demo initialization</li>
         </ul>
       </article>
@@ -194,6 +207,7 @@
           <li>Personal dashboard and advising progress</li>
           <li>Curriculum and term-calendar views</li>
           <li>Completed, remaining, failed/retake, and eligible subjects</li>
+          <li>Read-only personal timetable at <code>/schedule</code>, showing the published student schedule</li>
         </ul>
       </article>
       <article class="architecture-role-card">
@@ -202,6 +216,7 @@
           <li>Student list with search and program/year filters</li>
           <li>Student review and authorized academic-record PDF download</li>
           <li>Grade CSV import and pipeline monitoring</li>
+          <li>Read-only student timetable viewing at <code>/students/&lt;student_id&gt;/schedule</code></li>
         </ul>
       </article>
       <article class="architecture-role-card">
@@ -210,6 +225,7 @@
           <li>Program oversight, curriculum, and student review</li>
           <li>Pipeline monitoring and manual pipeline execution</li>
           <li>Authorized academic-record PDF download</li>
+          <li>Chair-only term, section, assignment API, and individual student timetable management</li>
         </ul>
       </article>
     </div>
@@ -220,10 +236,55 @@
     </p>
   </section>
 
+  <section class="architecture-panel" aria-labelledby="scheduling-title">
+    <div class="architecture-section-heading">
+      <div>
+        <p class="architecture-eyebrow">04 · ACADEMIC SCHEDULING</p>
+        <h2 id="scheduling-title">Scheduling modules and current route behavior</h2>
+      </div>
+      <p>The repository contains both a section-based master schedule model and a student-specific timetable model. They are related, but they are not the same workflow.</p>
+    </div>
+    <div class="architecture-stage-grid">
+      <article class="architecture-stage-card">
+        <span>MASTER SCHEDULE · SERVICE MODEL</span>
+        <h3>Terms, offerings, and class sections</h3>
+        <p><code>SchedulingService</code> manages academic terms, subject offerings linked to existing curriculum subjects, and class sections within an offering. A section can have multiple recurring weekly meetings.</p>
+      </article>
+      <article class="architecture-stage-card">
+        <span>RECURRING MEETINGS</span>
+        <h3>Weekly hours and conflict checks</h3>
+        <p>Meeting durations are calculated from start and end times. The service checks the subject's required weekly hours, overlapping meetings, and room conflicts before publication.</p>
+      </article>
+      <article class="architecture-stage-card">
+        <span>SECTION ASSIGNMENTS</span>
+        <h3>Assign eligible students to sections</h3>
+        <p>The service checks student eligibility and timetable conflicts before assigning a student to a published section. Assignment records connect students to class sections.</p>
+      </article>
+      <article class="architecture-stage-card">
+        <span>STUDENT TIMETABLE MANAGEMENT</span>
+        <h3>Chair-managed individual timetable</h3>
+        <p>The active <code>/student-schedule-management</code> route lets the Program Chair create and edit a student's timetable meetings, check eligibility and conflicts, save drafts, and publish the timetable.</p>
+      </article>
+      <article class="architecture-stage-card">
+        <span>READ-ONLY VIEWS</span>
+        <h3>Student and Adviser access</h3>
+        <p><code>/schedule</code> is Student-only and loads the signed-in student's published timetable. <code>/students/&lt;student_id&gt;/schedule</code> is available to Adviser and Chair for read-only review.</p>
+      </article>
+      <article class="architecture-stage-card">
+        <span>IMPORTANT ROUTE LIMITATION</span>
+        <h3>Master calendar route currently redirects</h3>
+        <p><code>/academic-scheduling</code> and <code>/academic-schedule</code> currently return redirects before their remaining master-scheduling handler code can run. The service and schema exist, but this route does not currently render <code>academic_scheduling.html</code>.</p>
+      </article>
+    </div>
+    <p class="architecture-telemetry-note">
+      The scheduling service and database contain both section-based records (<code>academic_terms</code>, <code>subject_offerings</code>, <code>class_sections</code>, <code>class_meetings</code>, <code>student_section_assignments</code>) and student timetable records (<code>student_schedules</code>, <code>student_schedule_meetings</code>). Do not describe them as one unified assignment table.
+    </p>
+  </section>
+
   <section class="architecture-panel" aria-labelledby="pipeline-title">
     <div class="architecture-section-heading">
       <div>
-        <p class="architecture-eyebrow">04 · DATA PROCESSING</p>
+        <p class="architecture-eyebrow">05 · DATA PROCESSING</p>
         <h2 id="pipeline-title">Grade-history import pipeline</h2>
       </div>
       <p>CSV imports run in order. A failure or rejected record is reported; existing enrollment records are not overwritten.</p>
@@ -264,7 +325,7 @@
   <section class="architecture-panel" aria-labelledby="runtime-title">
     <div class="architecture-section-heading">
       <div>
-        <p class="architecture-eyebrow">05 · RUNTIME FLOWS</p>
+        <p class="architecture-eyebrow">06 · RUNTIME FLOWS</p>
         <h2 id="runtime-title">Key user and system journeys</h2>
       </div>
       <p>These flows follow the current route, service, and persistence behavior.</p>
@@ -323,7 +384,7 @@
   <section class="architecture-panel" aria-labelledby="erd-title">
     <div class="architecture-section-heading">
       <div>
-        <p class="architecture-eyebrow">06 · DATA MODEL</p>
+        <p class="architecture-eyebrow">07 · DATA MODEL</p>
         <h2 id="erd-title">Entity relationship diagram</h2>
       </div>
       <p>Table names and declared foreign keys are taken from <code>models/database.py</code>; undeclared relationships are intentionally not drawn as foreign keys.</p>
@@ -435,7 +496,7 @@
   <section class="architecture-panel" aria-labelledby="initializer-title">
     <div class="architecture-section-heading">
       <div>
-        <p class="architecture-eyebrow">07 · INITIALIZATION &amp; OPERATIONS</p>
+        <p class="architecture-eyebrow">08 · INITIALIZATION &amp; OPERATIONS</p>
         <h2 id="initializer-title">Safe startup behavior and deployment boundaries</h2>
       </div>
       <p>Startup provisioning is separate from the full manual seed script.</p>
@@ -446,8 +507,8 @@
         <h3>Opt-in curriculum and demo provisioning</h3>
         <ul>
           <li><code>CURRICULUM_INIT_ENABLED</code> inserts missing subjects and prerequisite relationships from the original CSV.</li>
-          <li>Controlled by <code>DEMO_ACCOUNTS_ENABLED</code>; the configuration and checked-in examples default it to disabled.</li>
-          <li>The Render Blueprint enables curriculum restoration but leaves demo accounts and academic data disabled until explicitly opted in.</li>
+          <li>Controlled by <code>CURRICULUM_INIT_ENABLED</code>; the application configuration defaults it to disabled unless the deployment overrides it.</li>
+          <li>The checked-in Render Blueprint sets <code>CURRICULUM_INIT_ENABLED=true</code>, <code>DEMO_ACCOUNTS_ENABLED=true</code>, and <code>DEMO_DATA_ENABLED=true</code>.</li>
           <li>Creates only missing demo users and student profiles, uses the existing password-hashing implementation, and does not reset existing passwords or overwrite academic records.</li>
           <li><code>DEMO_DATA_ENABLED</code> separately opts in to missing demo academic records and requires curriculum and demo-account provisioning.</li>
           <li>It is idempotent and does not call the full seed script.</li>
@@ -472,6 +533,52 @@
         <p class="architecture-callout">This source inspection does not verify a live service, successful deployment, mounted disk, or persistence after restart.</p>
       </article>
     </div>
+  </section>
+
+
+  <section class="architecture-panel" aria-labelledby="module-catalog-title">
+    <div class="architecture-section-heading"><div><p class="architecture-eyebrow">09 · SOURCE MODULE CATALOG</p><h2 id="module-catalog-title">Repository modules and responsibilities</h2></div><p>This catalog reflects the files present in the supplied repository archive. It distinguishes implemented modules from architectural layers that are not separate packages.</p></div>
+    <div class="architecture-operations-grid">
+      <article class="architecture-operation-card"><h3>Application entry and configuration</h3><ul><li><code>app.py</code> — Flask application factory, authentication/session helpers, role decorators, page routes, API routes, filters, and error handlers.</li><li><code>wsgi.py</code> — WSGI entry point; <code>config.py</code> — environment-driven settings and database path.</li><li><code>models/database.py</code> — SQLite schema, connection lifecycle, schema initialization, and scheduling compatibility migrations.</li></ul></article>
+      <article class="architecture-operation-card"><h3>Domain and application services</h3><ul><li><code>models/domain.py</code> — Student, Subject, AcademicRecord, prerequisite dependency traversal, and passing-grade interpretation.</li><li><code>services/advising.py</code> — progress, prerequisite eligibility, remaining/eligible subjects, unit-load evaluation, and advising-sheet persistence.</li><li><code>services/scheduling.py</code> — terms, offerings, sections, weekly meetings, student assignments, timetable checks, draft/publish workflows.</li><li><code>services/advising_pdf.py</code> — ReportLab PDF generation; <code>services/holidays.py</code> — Philippine holiday API integration.</li></ul></article>
+      <article class="architecture-operation-card"><h3>Repositories and pipeline</h3><ul><li><code>repositories/advising_repository.py</code> — advising-oriented SQL operations.</li><li><code>repositories/scheduling_repository.py</code> — scheduling reads for terms, offerings, sections, meetings, assignments, and student schedules.</li><li><code>pipeline/run.py</code> and <code>pipeline/stages.py</code> — grade-history orchestration and six processing stages.</li><li><code>services/deployment_initializer.py</code>, <code>demo_accounts.py</code>, and <code>demo_data.py</code> — opt-in startup provisioning.</li></ul></article>
+      <article class="architecture-operation-card"><h3>UI, data, scripts, and tests</h3><ul><li><code>templates/</code> — Jinja pages for landing/login, dashboards, curriculum, student review, imports, pipeline, calendar, scheduling, and architecture.</li><li><code>static/css/style.css</code> and <code>static/js/app.js</code> — browser styling and client-side interactions.</li><li><code>data/raw/</code> and <code>static/</code> — curriculum, grade-history, calendar, and import sample data.</li><li><code>scripts/seed.py</code> and <code>scripts/create_schedule_samples.py</code> — explicit data-generation utilities; <code>tests/</code> — automated unit/integration tests.</li></ul></article>
+    </div>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="route-catalog-title">
+    <div class="architecture-section-heading"><div><p class="architecture-eyebrow">10 · ROUTE AND API CATALOG</p><h2 id="route-catalog-title">HTTP surface and access boundaries</h2></div><p>Role labels below are based on route decorators in <code>app.py</code>. Routes without a role decorator are called out rather than assumed to be protected.</p></div>
+    <div class="architecture-operations-grid">
+      <article class="architecture-operation-card"><h3>Pages</h3><ul><li><code>/</code>, <code>/login</code>, <code>/register</code>, <code>/logout</code> — entry and account flow.</li><li><code>/dashboard</code>, <code>/students</code>, <code>/students/&lt;student_id&gt;</code>, <code>/curriculum</code> — dashboard, student directory/review, curriculum.</li><li><code>/subjects/new</code>, <code>/subjects/&lt;subject_code&gt;/edit</code> — chair curriculum maintenance.</li><li><code>/imports/grades</code> — adviser CSV import; <code>/pipeline</code> — pipeline view and chair-triggered execution.</li><li><code>/calendar</code> — holiday calendar; <code>/architecture</code> and <code>/compare</code> — informational pages.</li><li><code>/advising/&lt;student_id&gt;/print</code> and <code>/advising/&lt;student_id&gt;/pdf</code> — advising print/PDF routes; confirm exact URL rules in app source when changing them.</li></ul></article>
+      <article class="architecture-operation-card"><h3>Scheduling pages and APIs</h3><ul><li><code>/student-schedule-management</code> — Chair-only individual timetable editing and publish.</li><li><code>/schedule</code> — Student-only own published timetable; <code>/students/&lt;student_id&gt;/schedule</code> — Adviser/Chair read-only timetable.</li><li><code>/academic-scheduling</code> and <code>/academic-schedule</code> — current handlers redirect before the remaining master-calendar handler code; they do not currently render the master scheduling template.</li><li><code>/api/scheduling/terms</code> GET — Adviser/Chair/Student; POST — Chair.</li><li><code>/api/scheduling/assignments</code> POST/DELETE — Chair; student meeting create/update/delete endpoints — Chair.</li><li>Offering, section, and recurring class-meeting create/update/delete APIs — Chair; student schedule GET API — Student/Adviser/Chair with student self-access enforcement.</li></ul></article>
+      <article class="architecture-operation-card"><h3>Other JSON APIs</h3><ul><li><code>/api/subjects</code> GET — authenticated; POST/PUT/DELETE — Chair.</li><li><code>/api/students</code> GET — Adviser/Chair.</li><li><code>/api/students/&lt;student_id&gt;/advising</code> GET — Student/Adviser/Chair; Student may request only their own record.</li><li><code>/api/pipeline/latest</code> GET — Adviser/Chair.</li><li><code>/health</code> — health response; not a readiness or database-persistence proof.</li></ul></article>
+    </div>
+    <p class="architecture-note">The architecture page and comparison page are not role-protected in the current source. Do not infer authentication solely from their location in the application.</p>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="schedule-data-title">
+    <div class="architecture-section-heading"><div><p class="architecture-eyebrow">11 · SCHEDULING DATA MODEL</p><h2 id="schedule-data-title">Two scheduling record families</h2></div><p>The schema intentionally contains a section-based model and a student-specific timetable model. The current Chair UI primarily edits the latter.</p></div>
+    <ul class="architecture-relationship-list">
+      <li><strong>Master offering model:</strong> <code>academic_terms</code> 1-to-many <code>subject_offerings</code>; each offering belongs to one curriculum <code>subjects</code> record and has one or more <code>class_sections</code>.</li>
+      <li><strong>Recurring section meetings:</strong> <code>class_sections</code> and <code>subject_offerings</code> are referenced by <code>class_meetings</code>; meeting rows carry weekday, start/end, and room.</li>
+      <li><strong>Section enrollment:</strong> <code>student_section_assignments</code> joins students to sections; the schema has a uniqueness rule and a trigger preventing multiple section assignments for the same subject in the same term.</li>
+      <li><strong>Offering assignment:</strong> <code>student_schedule_assignments</code> joins students to offerings. It is a distinct table from section assignments and from timetable meetings.</li>
+      <li><strong>Individual timetable:</strong> <code>student_schedules</code> identifies one student's academic-year/semester schedule and status; <code>student_schedule_subjects</code> stores per-schedule subject/color rows; <code>student_schedule_meetings</code> stores the actual weekly meeting blocks, class type, instructor, room, and color.</li>
+      <li><strong>Business rules:</strong> SchedulingService checks subject weekly-hour totals against subject units, meeting overlaps, room conflicts, student schedule conflicts, eligibility, and publication readiness. Draft and published states are distinct.</li>
+    </ul>
+    <p class="architecture-telemetry-note">The schema defines indexes for schedule lookups, room/day/time checks, term offerings, meeting day lookups, and assignment lookups. Foreign-key enforcement is enabled on application connections. Schema migration helpers also exist for earlier scheduling-table shapes.</p>
+  </section>
+
+  <section class="architecture-panel" aria-labelledby="known-limits-title">
+    <div class="architecture-section-heading"><div><p class="architecture-eyebrow">12 · IMPLEMENTATION NOTES</p><h2 id="known-limits-title">Verified behavior and known boundaries</h2></div><p>This section prevents the diagram from overstating the current implementation.</p></div>
+    <ul class="architecture-relationship-list">
+      <li><strong>Layering is pragmatic, not fully strict:</strong> <code>app.py</code> and pipeline stages still issue direct SQL. The repository layer is partial, not a universal persistence boundary.</li>
+      <li><strong>Eligibility persistence:</strong> <code>eligibility_results</code> exists in the schema; do not assume every advising evaluation writes to it unless the corresponding code path does so.</li>
+      <li><strong>Scheduling route split:</strong> the master scheduling service/schema and related APIs exist, but the two master scheduling page aliases currently redirect. The active Chair-facing page is individual student timetable management.</li>
+      <li><strong>Calendar integration:</strong> holiday retrieval depends on an external public API; the UI can show an unavailable message when that service cannot be reached.</li>
+      <li><strong>Deployment:</strong> Render YAML describes intended build/start commands, environment variables, and persistent disk. Only a live deployment check can confirm environment values, disk mounting, successful startup, and data persistence.</li>
+      <li><strong>Database evolution:</strong> SQLite schema initialization and migration helpers are present; production data should be backed up before schema/data changes.</li>
+    </ul>
   </section>
 
   <footer class="architecture-footer">
