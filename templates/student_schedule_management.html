@@ -8,6 +8,121 @@
   <p>Select a student, review the latest eligible subjects, and arrange an individual weekly timetable.</p>
 </div>
 
+<section class="panel academic-term-panel">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">ACADEMIC TERM SETUP</p>
+      <h2>Manage academic terms</h2>
+      <p class="muted">Create, edit, and manage school years and semesters. Academic terms are not generated automatically.</p>
+    </div>
+  </div>
+
+  <details class="term-create-details" {% if not terms %}open{% endif %}>
+    <summary><strong>+ Create academic term</strong></summary>
+    <form method="post" class="form-grid term-create-form">
+      <input type="hidden" name="action" value="create_term">
+      <label>Academic year<input name="academic_year" placeholder="2026-2027" pattern="[0-9]{4}-[0-9]{4}" required></label>
+      <label>Semester
+        <select name="semester" required>
+          <option value="First Semester">First Semester</option>
+          <option value="Second Semester">Second Semester</option>
+          <option value="Summer">Summer</option>
+        </select>
+      </label>
+      <label>Start date<input name="start_date" type="date" required></label>
+      <label>End date<input name="end_date" type="date" required></label>
+      <label>Status
+        <select name="status">
+          <option value="draft" selected>Draft</option>
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+      <div class="term-create-submit"><button class="btn" type="submit">Create academic term</button></div>
+    </form>
+  </details>
+
+  <div class="term-table-heading">
+    <h3>Academic terms</h3>
+    <span class="muted">{{ terms|length }} term{{ '' if terms|length == 1 else 's' }}</span>
+  </div>
+
+  {% if terms %}
+    <div class="table-wrap">
+      <table class="academic-terms-table">
+        <thead>
+          <tr><th>Academic year</th><th>Semester</th><th>Start date</th><th>End date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for term in terms %}
+            <tr>
+              <td><strong>{{ term.academic_year }}</strong></td>
+              <td>{{ term.semester }}</td>
+              <td>{{ term.start_date }}</td>
+              <td>{{ term.end_date }}</td>
+              <td><span class="pill {% if term.status == 'active' %}pill-green{% elif term.status == 'archived' %}pill-gray{% else %}pill-yellow{% endif %}">{{ term.status|title }}</span></td>
+              <td>
+                <div class="curriculum-actions term-actions">
+                  <button type="button" class="curriculum-edit"
+                          onclick="document.getElementById('edit-term-{{ term.id }}').showModal()">
+                    Edit
+                  </button>
+                  <form method="post" onsubmit="return confirm('Delete this academic term? Terms with offerings or student schedules cannot be deleted.');">
+                    <input type="hidden" name="action" value="delete_term">
+                    <input type="hidden" name="term_id" value="{{ term.id }}">
+                    <button type="submit" class="curriculum-delete">Delete</button>
+                  </form>
+                </div>
+
+                <dialog id="edit-term-{{ term.id }}" class="term-edit-dialog">
+                  <form method="post" class="term-edit-form">
+                    <div class="term-edit-dialog-heading">
+                      <h3>Edit academic term</h3>
+                      <button type="button" class="term-dialog-close" aria-label="Close"
+                              onclick="this.closest('dialog').close()">×</button>
+                    </div>
+                    <input type="hidden" name="action" value="update_term">
+                    <input type="hidden" name="term_id" value="{{ term.id }}">
+                    <label>Academic year
+                      <input name="academic_year" value="{{ term.academic_year }}" pattern="[0-9]{4}-[0-9]{4}" required>
+                    </label>
+                    <label>Semester
+                      <select name="semester" required>
+                        <option value="First Semester" {% if term.semester == 'First Semester' %}selected{% endif %}>First Semester</option>
+                        <option value="Second Semester" {% if term.semester == 'Second Semester' %}selected{% endif %}>Second Semester</option>
+                        <option value="Summer" {% if term.semester == 'Summer' %}selected{% endif %}>Summer</option>
+                      </select>
+                    </label>
+                    <label>Start date
+                      <input type="date" name="start_date" value="{{ term.start_date }}" required>
+                    </label>
+                    <label>End date
+                      <input type="date" name="end_date" value="{{ term.end_date }}" required>
+                    </label>
+                    <label>Status
+                      <select name="status" required>
+                        <option value="draft" {% if term.status == 'draft' %}selected{% endif %}>Draft</option>
+                        <option value="active" {% if term.status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="archived" {% if term.status == 'archived' %}selected{% endif %}>Archived</option>
+                      </select>
+                    </label>
+                    <div class="term-edit-dialog-actions">
+                      <button type="button" class="btn btn-secondary" onclick="this.closest('dialog').close()">Cancel</button>
+                      <button type="submit" class="btn">Save Changes</button>
+                    </div>
+                  </form>
+                </dialog>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No academic terms yet. Create the first term above to begin scheduling.</p>
+  {% endif %}
+</section>
+
 <div class="schedule-management-layout">
   <aside class="panel schedule-selection-panel">
     <h2>Student and term</h2>
@@ -16,7 +131,7 @@
         <input name="search" value="{{ search }}" placeholder="Student ID or name">
       </label>
       <label>Academic term
-        <select name="term_id" onchange="this.form.submit()">
+        <select name="term_id" onchange="this.form.submit()" {% if not terms %}disabled{% endif %}>
           {% for term in terms %}
             <option value="{{ term.id }}" {% if term.id == term_id %}selected{% endif %}>
               {{ term.academic_year }} · {{ term.semester }}
