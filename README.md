@@ -29,6 +29,7 @@ Users: Students (view own progress), academic advisers (review students and impo
 - Completed/remaining subject checklist and prerequisite-aware recommendations restricted to the next curriculum term after the latest recorded term (or the student’s starting semester when no history exists).
 - Unit-load check (demo default maximum: 24 units; confirm the institution's actual policy).
 - Printable advising sheet with imported grade history, completed/current/remaining subjects, next-term recommendations and unit-load check.
+- Academic terms and individualized student timetables for the selected semester; each scheduled subject has a unit-based weekly-hour limit, Monday-Friday meetings, draft/publication state, and read-only personal/adviser calendars.
 - Pipeline run log, REST API, Philippine public holiday API integration.
 - Architecture and UI review pages.
 
@@ -99,6 +100,10 @@ All endpoints return JSON and use `{ "error": "..." }` for errors. Login uses th
 | PUT | `/api/subjects/{subject_code}` | Update subject details | `{"title":"Updated title","units":3,"year_level":2,"semester":1}` | 200 + updated subject | Program chair |
 | DELETE | `/api/subjects/{subject_code}` | Delete unreferenced subject | none | 204; 409 if academic records reference it | Program chair |
 | GET | `/api/students/{student_id}/advising` | Completed, remaining, eligible and unit load | none | `{ "data": {...} }` | Own record for student; staff any student |
+| POST | `/api/scheduling/sections` | Create a section for an existing subject offering | `{"offering_id":1,"section_code":"A"}` | 201 + section ID | Program chair |
+| PUT | `/api/scheduling/sections/{section_id}` | Update section code or status | `{"section_code":"A","status":"published"}` | 200 + section ID; publishing requires exact weekly hours | Program chair |
+| POST | `/api/scheduling/meetings` | Add a recurring meeting to a section | `{"section_id":1,"day_of_week":"Monday","start_time":"08:00","end_time":"09:00","room":"Room 1"}` | 201 + meeting ID; validates section hours and conflicts | Program chair |
+| GET | `/api/scheduling/students/{student_id}/schedule` | Retrieve the student's published assigned sections and meetings | Optional `term_id` query | `{ "data": {"assignments": [...], "meetings": [...] } }` | Own schedule for student; staff any student |
 | GET | `/api/pipeline/latest` | Latest pipeline run and stage logs | none | `{ "data": {"run":...,"stages":[...]} }` | Adviser / chair |
 
 Status codes include 200, 201, 400, 401, 403, 404 and 409. The subject resource supports create, update and delete through the API; deletion is blocked when academic records reference the subject. The current browser UI exposes subject creation; use the REST API or add edit/delete controls for the live demonstration.
@@ -140,7 +145,15 @@ The example environment keeps all data provisioning disabled. To populate a disp
 
 ## 12. Database setup and sample data
 
-The application always creates missing SQLite tables at startup. Optional, non-destructive provisioning is controlled by the three environment variables above. Before schema or data initialization, an existing database is backed up using SQLite's online backup API to a timestamped sibling file. Provisioning only inserts missing curriculum, prerequisite, demo-account, profile, and enrollment records; it does not update existing rows.
+The application always creates missing SQLite tables at startup. Its additive scheduling migration creates class sections and section assignments, and maps existing offering-based meetings and assignments into a default section without dropping the legacy tables or deleting records. Optional, non-destructive provisioning is controlled by the three environment variables above. Before schema or data initialization, an existing database is backed up using SQLite's online backup API to a timestamped sibling file. Provisioning only inserts missing curriculum, prerequisite, demo-account, profile, and enrollment records; it does not update existing rows.
+
+To populate the current database with ready sample sections and student assignments without deleting existing records:
+
+```powershell
+python scripts/create_schedule_samples.py
+```
+
+The generator creates Sections A, B, and C for eligible existing subject offerings, adds complete three-hour recurring schedules, publishes the sections, and assigns eligible saved students in small non-conflicting combinations. It is safe to rerun.
 
 The authoritative curriculum is `data/raw/sample_curriculum.csv`: 40 original subjects across four years and eight semesters, with 21 prerequisite edges. The academic demo fixtures comprise `data/raw/grade_history.csv` and the deterministic fictional scenarios originally defined by `scripts/seed.py`. The safe startup path shares the scenario generator but never runs the destructive seed script. `data/raw/subjects.csv` and `data/processed/` are not present in this repository.
 
