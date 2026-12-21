@@ -991,14 +991,23 @@
 
   document.addEventListener('submit', function (event) {
     const form = event.target;
+
     if (!(form instanceof HTMLFormElement)) return;
+
     if (form.id === 'student-search-form') {
       event.preventDefault();
       return;
     }
+
     if (form.method.toLowerCase() !== 'post') return;
+
     event.preventDefault();
-    softNavigate(form.action || window.location.href, {
+
+    // Read the form action attribute directly to avoid conflicts with
+    // hidden inputs named "action", such as the publish action.
+    const formUrl = form.getAttribute('action') || window.location.href;
+
+    softNavigate(formUrl, {
       method: 'POST',
       body: new FormData(form)
     }, false);
