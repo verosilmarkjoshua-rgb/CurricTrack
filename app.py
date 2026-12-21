@@ -556,61 +556,103 @@ def create_app(test_config=None):
         if term_id is None and terms:
             term_id=int(terms[0]['id'])
         if request.method=='POST':
-            student_id=request.form.get('student_id','').strip()
-            term_id=int(request.form.get('term_id'))
-            section_ids=[int(value) for value in request.form.getlist('section_ids')]
-            try:
-                term=service.repository.get_term(term_id)
-                if not term:
-                    raise ValueError("Academic term not found")
-                schedule_id=service.ensure_student_schedule(
-                    student_id,term['academic_year'],term['semester'],current_user()['id']
-                )
-                action=request.form.get('action','save_draft')
-                if action=='create_meeting':
-                    service.create_student_meeting(
-                        schedule_id,
-                        request.form.get('subject_code','').strip().upper(),
-                        request.form.get('day_of_week',''),
-                        request.form.get('start_time',''),
-                        request.form.get('end_time',''),
-                        request.form.get('room',''),
-                        request.form.get('class_type','LEC'),
-                        request.form.get('instructor',''),
-                        request.form.get('subject_color','#168bff'),
+            action=request.form.get('action','')
+            if action=='create_term':
+                try:
+                    new_term_id=service.create_term(
+                        request.form.get('academic_year','').strip(),
+                        request.form.get('semester','').strip(),
+                        request.form.get('start_date','').strip(),
+                        request.form.get('end_date','').strip(),
+                        current_user()['id'],
+                        request.form.get('status','draft'),
                     )
-                    flash('Meeting added to the student timetable.', 'success')
-                elif action=='update_meeting':
-                    service.update_student_meeting(
-                        int(request.form.get('meeting_id')),
-                        request.form.get('subject_code','').strip().upper(),
-                        request.form.get('day_of_week',''),
-                        request.form.get('start_time',''),
-                        request.form.get('end_time',''),
-                        request.form.get('room',''),
-                        request.form.get('class_type','LEC'),
-                        request.form.get('instructor',''),
-                        request.form.get('subject_color'),
+                    flash('Academic term created. You can now add subject offerings and schedules.', 'success')
+                    return redirect(url_for('student_schedule_management', term_id=new_term_id))
+                except (ValueError, sqlite3.IntegrityError) as exc:
+                    db.rollback()
+                    flash(str(exc), 'danger')
+            elif action=='update_term':
+                try:
+                    edit_term_id=int(request.form.get('term_id'))
+                    service.update_term(
+                        edit_term_id,
+                        request.form.get('academic_year','').strip(),
+                        request.form.get('semester','').strip(),
+                        request.form.get('start_date','').strip(),
+                        request.form.get('end_date','').strip(),
+                        request.form.get('status','draft'),
                     )
-                    flash('Meeting updated.', 'success')
-                elif action=='delete_meeting':
-                    service.delete_student_meeting(int(request.form.get('meeting_id')))
-                    flash('Meeting deleted.', 'success')
-                elif action=='update_subject_color':
-                    service.update_subject_color(
-                        schedule_id,
-                        request.form.get('subject_code','').strip().upper(),
-                        request.form.get('subject_color','#168bff'),
+                    flash('Academic term updated successfully.', 'success')
+                    return redirect(url_for('student_schedule_management', term_id=edit_term_id))
+                except (ValueError, sqlite3.IntegrityError) as exc:
+                    db.rollback()
+                    flash(str(exc), 'danger')
+            elif action=='delete_term':
+                try:
+                    delete_term_id=int(request.form.get('term_id'))
+                    service.delete_term(delete_term_id)
+                    flash('Academic term deleted successfully.', 'success')
+                    terms=service.repository.list_terms()
+                    next_term_id=int(terms[0]['id']) if terms else None
+                    return redirect(url_for('student_schedule_management', term_id=next_term_id))
+                except (ValueError, sqlite3.IntegrityError) as exc:
+                    db.rollback()
+                    flash(str(exc), 'danger')
+            else:
+                student_id=request.form.get('student_id','').strip()
+                try:
+                    term_id=int(request.form.get('term_id'))
+                    term=service.repository.get_term(term_id)
+                    if not term:
+                        raise ValueError("Academic term not found")
+                    schedule_id=service.ensure_student_schedule(
+                        student_id,term['academic_year'],term['semester'],current_user()['id']
                     )
-                    flash('Subject color updated.', 'success')
-                elif action=='publish':
-                    service.publish_student_schedule(schedule_id,term_id)
-                    flash('Student timetable published.', 'success')
-                else:
-                    service.save_student_schedule_draft(schedule_id)
-                    flash('Student timetable saved as draft.', 'success')
-            except (ValueError, sqlite3.IntegrityError) as exc:
-                db.rollback(); flash(str(exc),'danger')
+                    if action=='create_meeting':
+                        service.create_student_meeting(
+                            schedule_id,
+                            request.form.get('subject_code','').strip().upper(),
+                            request.form.get('day_of_week',''),
+                            request.form.get('start_time',''),
+                            request.form.get('end_time',''),
+                            request.form.get('room',''),
+                            request.form.get('class_type','LEC'),
+                            request.form.get('instructor',''),
+                            request.form.get('subject_color','#168bff'),
+                        )
+                        flash('Meeting added to the student timetable.', 'success')
+                    elif action=='update_meeting':
+                        service.update_student_meeting(
+                            int(request.form.get('meeting_id')),
+                            request.form.get('subject_code','').strip().upper(),
+                            request.form.get('day_of_week',''),
+                            request.form.get('start_time',''),
+                            request.form.get('end_time',''),
+                            request.form.get('room',''),
+                            request.form.get('class_type','LEC'),
+                            request.form.get('instructor',''),
+                            request.form.get('subject_color'),
+                        )
+                        flash('Meeting updated.', 'success')
+                    elif action=='delete_meeting':
+                        service.delete_student_meeting(int(request.form.get('meeting_id')))
+                        flash('Meeting deleted.', 'success')
+                    elif action=='update_subject_color':
+                        service.update_subject_color(
+                            schedule_id,
+                            request.form.get('subject_code','').strip().upper(),
+                            request.form.get('subject_color','#168bff'),
+                        )
+                        flash('Subject color updated.', 'success')
+                    elif action=='publish':
+                        service.publish_student_schedule(schedule_id,term_id)
+                        flash('Student timetable published.', 'success')
+                    else:
+                        service.save_student_schedule_draft(schedule_id)
+                        flash('Student timetable saved as draft.', 'success')
+                except (ValueError, sqlite3.IntegrityError) as exc:
+                    db.rollback(); flash(str(exc),'danger')
         students=db.execute(
             "SELECT student_id,full_name,program,year_level FROM students "
             "WHERE student_id LIKE ? OR full_name LIKE ? ORDER BY full_name",
