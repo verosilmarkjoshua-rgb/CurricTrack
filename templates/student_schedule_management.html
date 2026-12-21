@@ -126,12 +126,13 @@
 <div class="schedule-management-layout">
   <aside class="panel schedule-selection-panel">
     <h2>Student and term</h2>
-    <form method="get">
+    <form method="get" id="student-search-form" autocomplete="off">
       <label>Search student
-        <input name="search" value="{{ search }}" placeholder="Student ID or name">
+        <input id="student-search-input" name="search" value="{{ search }}"
+               placeholder="Type a student ID or name to search">
       </label>
       <label>Academic term
-        <select name="term_id" onchange="this.form.submit()" {% if not terms %}disabled{% endif %}>
+        <select name="term_id" id="student-term-select" {% if not terms %}disabled{% endif %}>
           {% for term in terms %}
             <option value="{{ term.id }}" {% if term.id == term_id %}selected{% endif %}>
               {{ term.academic_year }} · {{ term.semester }}
@@ -139,28 +140,32 @@
           {% endfor %}
         </select>
       </label>
-      <button class="btn btn-small" type="submit">Find students</button>
     </form>
 
-    <div class="table-wrap">
+    <div class="table-wrap" id="student-search-results" {% if not search %}hidden{% endif %}>
       <table>
         <thead><tr><th>ID</th><th>Name</th></tr></thead>
         <tbody>
-          {% for item in students %}
-            <tr>
-              <td>
-                <a href="{{ url_for('student_schedule_management', search=search, term_id=term_id, student_id=item.student_id) }}">
-                  {{ item.student_id }}
-                </a>
-              </td>
-              <td>{{ item.full_name }}</td>
-            </tr>
-          {% else %}
-            <tr><td colspan="2" class="empty">No students found.</td></tr>
-          {% endfor %}
+          {% if search %}
+            {% for item in students %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('student_schedule_management', search=search, term_id=term_id, student_id=item.student_id) }}">
+                    {{ item.student_id }}
+                  </a>
+                </td>
+                <td>{{ item.full_name }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="2" class="empty">No students found.</td></tr>
+            {% endfor %}
+          {% endif %}
         </tbody>
       </table>
     </div>
+    <p class="muted" id="student-search-hint" {% if search %}hidden{% endif %}>
+      Start typing above to find a student. The student list is hidden until you search.
+    </p>
   </aside>
 
   <section class="panel eligible-subject-panel">
@@ -623,6 +628,134 @@
 {% endblock %}
 
 {% block scripts %}
+<script>
+(function () {
+  // Keep the page responsive without a full browser refresh. Flask continues
+  // handling the same existing routes and form actions.
+  if (window.curricTrackScheduleAjaxReady) return;
+  window.curricTrackScheduleAjaxReady = true;
+
+  let searchTimer = null;
+  let activeRequest = null;
+
+  async function softNavigate(url, options, focusSearch) {
+    if (activeRequest) activeRequest.abort();
+    activeRequest = new AbortController();
+    const scrollY = window.scrollY;
+
+    try {
+      const response = await fetch(url, {
+        method: options && options.method ? options.method : 'GET',
+        body: options ? options.body : undefined,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin',
+        signal: activeRequest.signal
+      });
+      const html = await response.text();
+      if (!response.ok) throw new Error('The request could not be completed.');
+
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
+      if (!parsed.querySelector('body')) throw new Error('Invalid server response.');
+
+      document.title = parsed.title || document.title;
+      document.body.innerHTML = parsed.body.innerHTML;
+      if (response.url) history.pushState({}, '', response.url);
+
+      // Scripts inserted through innerHTML do not execute automatically.
+      document.body.querySelectorAll('script').forEach(function (oldScript) {
+        const freshScript = document.createElement('script');
+        Array.from(oldScript.attributes).forEach(function (attribute) {
+          freshScript.setAttribute(attribute.name, attribute.value);
+        });
+        freshScript.textContent = oldScript.textContent;
+        oldScript.replaceWith(freshScript);
+      });
+
+      if (focusSearch) {
+        const input = document.getElementById('student-search-input');
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }
+      window.scrollTo(0, scrollY);
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error(error);
+        window.location.href = url;
+      }
+    } finally {
+      activeRequest = null;
+    }
+  }
+
+  // Search automatically while typing; no student list is shown before a query.
+  document.addEventListener('input', function (event) {
+    if (!event.target.matches('#student-search-input')) return;
+    clearTimeout(searchTimer);
+    const input = event.target;
+    searchTimer = setTimeout(function () {
+      const form = document.getElementById('student-search-form');
+      if (!form) return;
+      const params = new URLSearchParams(new FormData(form));
+      const query = (params.get('search') || '').trim();
+      if (!query) {
+        const results = document.getElementById('student-search-results');
+        const hint = document.getElementById('student-search-hint');
+        if (results) results.hidden = true;
+        if (hint) hint.hidden = false;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('search');
+        url.searchParams.delete('student_id');
+        history.replaceState({}, '', url);
+        return;
+      }
+      params.delete('student_id');
+      softNavigate(form.action + '?' + params.toString(), null, true);
+    }, 300);
+  });
+
+  // Changing the academic term updates the view automatically.
+  document.addEventListener('change', function (event) {
+    if (event.target.matches('#student-term-select')) {
+      const form = document.getElementById('student-search-form');
+      if (!form) return;
+      const params = new URLSearchParams(new FormData(form));
+      softNavigate(form.action + '?' + params.toString(), null, false);
+    }
+  });
+
+  // Intercept links to students and all forms on this page. This covers term
+  // create/edit/delete, meetings, colors, draft saves, and publishing.
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('.schedule-selection-panel a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    softNavigate(link.href, null, false);
+  });
+
+  document.addEventListener('submit', function (event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (form.id === 'student-search-form') {
+      event.preventDefault();
+      const params = new URLSearchParams(new FormData(form));
+      softNavigate(form.action + '?' + params.toString(), null, true);
+      return;
+    }
+    if (form.method.toLowerCase() !== 'post') return;
+    event.preventDefault();
+    softNavigate(form.action || window.location.href, {
+      method: 'POST',
+      body: new FormData(form)
+    }, false);
+  });
+
+  window.addEventListener('popstate', function () {
+    softNavigate(window.location.href, null, false);
+  });
+})();
+</script>
 <script>
 (function () {
   const timetable = document.querySelector('#timetable-editor');
