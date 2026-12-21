@@ -976,7 +976,10 @@
       const form = document.getElementById('student-search-form');
       if (!form) return;
       const params = new URLSearchParams(new FormData(form));
-      softNavigate(form.action + '?' + params.toString(), null, false);
+      // Read the action attribute directly; never rely on form.action,
+      // which can be shadowed by a form control named or id="action".
+      const formUrl = form.getAttribute('action') || window.location.pathname;
+      softNavigate(formUrl + '?' + params.toString(), null, false);
     }
   });
 
@@ -1005,7 +1008,7 @@
 
     // Read the form action attribute directly to avoid conflicts with
     // hidden inputs named "action", such as the publish action.
-    const formUrl = form.getAttribute('action') || window.location.href;
+    const formUrl = form.getAttribute('action') || window.location.pathname + window.location.search;
 
     softNavigate(formUrl, {
       method: 'POST',
